@@ -1,0 +1,3892 @@
+[
+ {
+  "key": "A de abeja.",
+  "say": "A de abeja.",
+  "kind": "voz"
+ },
+ {
+  "key": "A de avión.",
+  "say": "A de avión.",
+  "kind": "voz"
+ },
+ {
+  "key": "Abecedario.",
+  "say": "Abecedario.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ahora completa.",
+  "say": "Ahora completa.",
+  "kind": "voz"
+ },
+ {
+  "key": "Amarilla.",
+  "say": "Amarilla.",
+  "kind": "voz"
+ },
+ {
+  "key": "Amarillo.",
+  "say": "Amarillo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Animales.",
+  "say": "Animales.",
+  "kind": "voz"
+ },
+ {
+  "key": "Azul.",
+  "say": "Azul.",
+  "kind": "voz"
+ },
+ {
+  "key": "Be de ballena.",
+  "say": "Be de ballena.",
+  "kind": "voz"
+ },
+ {
+  "key": "Be de balón.",
+  "say": "Be de balón.",
+  "kind": "voz"
+ },
+ {
+  "key": "Blanca.",
+  "say": "Blanca.",
+  "kind": "voz"
+ },
+ {
+  "key": "Blanco.",
+  "say": "Blanco.",
+  "kind": "voz"
+ },
+ {
+  "key": "Botes de Colores",
+  "say": "Botes de Colores",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca el bote amarillo.",
+  "say": "Busca el bote amarillo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca el bote azul.",
+  "say": "Busca el bote azul.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca el bote blanco.",
+  "say": "Busca el bote blanco.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca el bote café.",
+  "say": "Busca el bote café.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca el bote gris.",
+  "say": "Busca el bote gris.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca el bote morado.",
+  "say": "Busca el bote morado.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca el bote naranja.",
+  "say": "Busca el bote naranja.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca el bote negro.",
+  "say": "Busca el bote negro.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca el bote rojo.",
+  "say": "Busca el bote rojo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca el bote rosa.",
+  "say": "Busca el bote rosa.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca el bote verde.",
+  "say": "Busca el bote verde.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca el cinco.",
+  "say": "Busca el cinco.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca el cuatro.",
+  "say": "Busca el cuatro.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca el dos.",
+  "say": "Busca el dos.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca el tres.",
+  "say": "Busca el tres.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca el uno.",
+  "say": "Busca el uno.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca lo amarillo.",
+  "say": "Busca lo amarillo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca lo azul.",
+  "say": "Busca lo azul.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca lo blanco.",
+  "say": "Busca lo blanco.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca lo café.",
+  "say": "Busca lo café.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca lo gris.",
+  "say": "Busca lo gris.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca lo morado.",
+  "say": "Busca lo morado.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca lo naranja.",
+  "say": "Busca lo naranja.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca lo negro.",
+  "say": "Busca lo negro.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca lo rojo.",
+  "say": "Busca lo rojo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca lo rosa.",
+  "say": "Busca lo rosa.",
+  "kind": "voz"
+ },
+ {
+  "key": "Busca lo verde.",
+  "say": "Busca lo verde.",
+  "kind": "voz"
+ },
+ {
+  "key": "Café.",
+  "say": "Café.",
+  "kind": "voz"
+ },
+ {
+  "key": "Caza Colores",
+  "say": "Caza Colores",
+  "kind": "voz"
+ },
+ {
+  "key": "Ce de caballo.",
+  "say": "Ce de caballo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ce de carro.",
+  "say": "Ce de carro.",
+  "kind": "voz"
+ },
+ {
+  "key": "Cinco.",
+  "say": "Cinco.",
+  "kind": "voz"
+ },
+ {
+  "key": "Colores.",
+  "say": "Colores.",
+  "kind": "voz"
+ },
+ {
+  "key": "Cu de queso.",
+  "say": "Cu de queso.",
+  "kind": "voz"
+ },
+ {
+  "key": "Cu de quetzal.",
+  "say": "Cu de quetzal.",
+  "kind": "voz"
+ },
+ {
+  "key": "Cuatro.",
+  "say": "Cuatro.",
+  "kind": "voz"
+ },
+ {
+  "key": "Cuenta Conmigo",
+  "say": "Cuenta Conmigo",
+  "kind": "voz"
+ },
+ {
+  "key": "De de dado.",
+  "say": "De de dado.",
+  "kind": "voz"
+ },
+ {
+  "key": "De de delfín.",
+  "say": "De de delfín.",
+  "kind": "voz"
+ },
+ {
+  "key": "Doble uve de waffle.",
+  "say": "Doble uve de waffle.",
+  "kind": "voz"
+ },
+ {
+  "key": "Doble uve de wapití.",
+  "say": "Doble uve de wapití.",
+  "kind": "voz"
+ },
+ {
+  "key": "Dos.",
+  "say": "Dos.",
+  "kind": "voz"
+ },
+ {
+  "key": "E de elefante.",
+  "say": "E de elefante.",
+  "kind": "voz"
+ },
+ {
+  "key": "E de escoba.",
+  "say": "E de escoba.",
+  "kind": "voz"
+ },
+ {
+  "key": "Efe de flamenco.",
+  "say": "Efe de flamenco.",
+  "kind": "voz"
+ },
+ {
+  "key": "Efe de foco.",
+  "say": "Efe de foco.",
+  "kind": "voz"
+ },
+ {
+  "key": "El balón es naranja.",
+  "say": "El balón es naranja.",
+  "kind": "voz"
+ },
+ {
+  "key": "El brócoli es verde.",
+  "say": "El brócoli es verde.",
+  "kind": "voz"
+ },
+ {
+  "key": "El carro es rojo.",
+  "say": "El carro es rojo.",
+  "kind": "voz"
+ },
+ {
+  "key": "El cerdito es rosa.",
+  "say": "El cerdito es rosa.",
+  "kind": "voz"
+ },
+ {
+  "key": "El chocolate es café.",
+  "say": "El chocolate es café.",
+  "kind": "voz"
+ },
+ {
+  "key": "El cisne es blanco.",
+  "say": "El cisne es blanco.",
+  "kind": "voz"
+ },
+ {
+  "key": "El cocodrilo es verde.",
+  "say": "El cocodrilo es verde.",
+  "kind": "voz"
+ },
+ {
+  "key": "El corazón es negro.",
+  "say": "El corazón es negro.",
+  "kind": "voz"
+ },
+ {
+  "key": "El corazón es rojo.",
+  "say": "El corazón es rojo.",
+  "kind": "voz"
+ },
+ {
+  "key": "El círculo es amarillo.",
+  "say": "El círculo es amarillo.",
+  "kind": "voz"
+ },
+ {
+  "key": "El círculo es azul.",
+  "say": "El círculo es azul.",
+  "kind": "voz"
+ },
+ {
+  "key": "El círculo es blanco.",
+  "say": "El círculo es blanco.",
+  "kind": "voz"
+ },
+ {
+  "key": "El círculo es café.",
+  "say": "El círculo es café.",
+  "kind": "voz"
+ },
+ {
+  "key": "El círculo es morado.",
+  "say": "El círculo es morado.",
+  "kind": "voz"
+ },
+ {
+  "key": "El círculo es naranja.",
+  "say": "El círculo es naranja.",
+  "kind": "voz"
+ },
+ {
+  "key": "El círculo es negro.",
+  "say": "El círculo es negro.",
+  "kind": "voz"
+ },
+ {
+  "key": "El círculo es rojo.",
+  "say": "El círculo es rojo.",
+  "kind": "voz"
+ },
+ {
+  "key": "El círculo es verde.",
+  "say": "El círculo es verde.",
+  "kind": "voz"
+ },
+ {
+  "key": "El diente es blanco.",
+  "say": "El diente es blanco.",
+  "kind": "voz"
+ },
+ {
+  "key": "El elefante es gris.",
+  "say": "El elefante es gris.",
+  "kind": "voz"
+ },
+ {
+  "key": "El elote es amarillo.",
+  "say": "El elote es amarillo.",
+  "kind": "voz"
+ },
+ {
+  "key": "El flamenco es rosa.",
+  "say": "El flamenco es rosa.",
+  "kind": "voz"
+ },
+ {
+  "key": "El girasol es amarillo.",
+  "say": "El girasol es amarillo.",
+  "kind": "voz"
+ },
+ {
+  "key": "El huevo es blanco.",
+  "say": "El huevo es blanco.",
+  "kind": "voz"
+ },
+ {
+  "key": "El limón es amarillo.",
+  "say": "El limón es amarillo.",
+  "kind": "voz"
+ },
+ {
+  "key": "El lobo es gris.",
+  "say": "El lobo es gris.",
+  "kind": "voz"
+ },
+ {
+  "key": "El mono es café.",
+  "say": "El mono es café.",
+  "kind": "voz"
+ },
+ {
+  "key": "El moño es rosa.",
+  "say": "El moño es rosa.",
+  "kind": "voz"
+ },
+ {
+  "key": "El muñeco de nieve es blanco.",
+  "say": "El muñeco de nieve es blanco.",
+  "kind": "voz"
+ },
+ {
+  "key": "El oso es café.",
+  "say": "El oso es café.",
+  "kind": "voz"
+ },
+ {
+  "key": "El pantalón es azul.",
+  "say": "El pantalón es azul.",
+  "kind": "voz"
+ },
+ {
+  "key": "El pepino es verde.",
+  "say": "El pepino es verde.",
+  "kind": "voz"
+ },
+ {
+  "key": "El plátano es amarillo.",
+  "say": "El plátano es amarillo.",
+  "kind": "voz"
+ },
+ {
+  "key": "El pollito es amarillo.",
+  "say": "El pollito es amarillo.",
+  "kind": "voz"
+ },
+ {
+  "key": "El queso es amarillo.",
+  "say": "El queso es amarillo.",
+  "kind": "voz"
+ },
+ {
+  "key": "El ratoncito es gris.",
+  "say": "El ratoncito es gris.",
+  "kind": "voz"
+ },
+ {
+  "key": "El ratón es gris.",
+  "say": "El ratón es gris.",
+  "kind": "voz"
+ },
+ {
+  "key": "El rinoceronte es gris.",
+  "say": "El rinoceronte es gris.",
+  "kind": "voz"
+ },
+ {
+  "key": "El sombrero es negro.",
+  "say": "El sombrero es negro.",
+  "kind": "voz"
+ },
+ {
+  "key": "El tomate es rojo.",
+  "say": "El tomate es rojo.",
+  "kind": "voz"
+ },
+ {
+  "key": "El zorro es naranja.",
+  "say": "El zorro es naranja.",
+  "kind": "voz"
+ },
+ {
+  "key": "El árbol es verde.",
+  "say": "El árbol es verde.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ele de león.",
+  "say": "Ele de león.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ele de lápiz.",
+  "say": "Ele de lápiz.",
+  "kind": "voz"
+ },
+ {
+  "key": "Elige un color y píntalo con tu dedito.",
+  "say": "Elige un color y píntalo con tu dedito.",
+  "kind": "voz"
+ },
+ {
+  "key": "Elige un color y píntalo.",
+  "say": "Elige un color y píntalo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Eme de mariposa.",
+  "say": "Eme de mariposa.",
+  "kind": "voz"
+ },
+ {
+  "key": "Eme de martillo.",
+  "say": "Eme de martillo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Encontraste todo lo amarillo.",
+  "say": "Encontraste todo lo amarillo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Encontraste todo lo azul.",
+  "say": "Encontraste todo lo azul.",
+  "kind": "voz"
+ },
+ {
+  "key": "Encontraste todo lo blanco.",
+  "say": "Encontraste todo lo blanco.",
+  "kind": "voz"
+ },
+ {
+  "key": "Encontraste todo lo café.",
+  "say": "Encontraste todo lo café.",
+  "kind": "voz"
+ },
+ {
+  "key": "Encontraste todo lo gris.",
+  "say": "Encontraste todo lo gris.",
+  "kind": "voz"
+ },
+ {
+  "key": "Encontraste todo lo morado.",
+  "say": "Encontraste todo lo morado.",
+  "kind": "voz"
+ },
+ {
+  "key": "Encontraste todo lo naranja.",
+  "say": "Encontraste todo lo naranja.",
+  "kind": "voz"
+ },
+ {
+  "key": "Encontraste todo lo negro.",
+  "say": "Encontraste todo lo negro.",
+  "kind": "voz"
+ },
+ {
+  "key": "Encontraste todo lo rojo.",
+  "say": "Encontraste todo lo rojo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Encontraste todo lo rosa.",
+  "say": "Encontraste todo lo rosa.",
+  "kind": "voz"
+ },
+ {
+  "key": "Encontraste todo lo verde.",
+  "say": "Encontraste todo lo verde.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ene de nave.",
+  "say": "Ene de nave.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ene de nutria.",
+  "say": "Ene de nutria.",
+  "kind": "voz"
+ },
+ {
+  "key": "Equis de xilófono.",
+  "say": "Equis de xilófono.",
+  "kind": "voz"
+ },
+ {
+  "key": "Equis de xoloitzcuintle.",
+  "say": "Equis de xoloitzcuintle.",
+  "kind": "voz"
+ },
+ {
+  "key": "Erre de ratón.",
+  "say": "Erre de ratón.",
+  "kind": "voz"
+ },
+ {
+  "key": "Erre de reloj.",
+  "say": "Erre de reloj.",
+  "kind": "voz"
+ },
+ {
+  "key": "Esa bolita es amarilla.",
+  "say": "Esa bolita es amarilla.",
+  "kind": "voz"
+ },
+ {
+  "key": "Esa bolita es azul.",
+  "say": "Esa bolita es azul.",
+  "kind": "voz"
+ },
+ {
+  "key": "Esa bolita es blanca.",
+  "say": "Esa bolita es blanca.",
+  "kind": "voz"
+ },
+ {
+  "key": "Esa bolita es café.",
+  "say": "Esa bolita es café.",
+  "kind": "voz"
+ },
+ {
+  "key": "Esa bolita es gris.",
+  "say": "Esa bolita es gris.",
+  "kind": "voz"
+ },
+ {
+  "key": "Esa bolita es morada.",
+  "say": "Esa bolita es morada.",
+  "kind": "voz"
+ },
+ {
+  "key": "Esa bolita es naranja.",
+  "say": "Esa bolita es naranja.",
+  "kind": "voz"
+ },
+ {
+  "key": "Esa bolita es negra.",
+  "say": "Esa bolita es negra.",
+  "kind": "voz"
+ },
+ {
+  "key": "Esa bolita es roja.",
+  "say": "Esa bolita es roja.",
+  "kind": "voz"
+ },
+ {
+  "key": "Esa bolita es rosa.",
+  "say": "Esa bolita es rosa.",
+  "kind": "voz"
+ },
+ {
+  "key": "Esa bolita es verde.",
+  "say": "Esa bolita es verde.",
+  "kind": "voz"
+ },
+ {
+  "key": "Escucha el sonido del animal.",
+  "say": "Escucha el sonido del animal.",
+  "kind": "voz"
+ },
+ {
+  "key": "Escucha el sonido.",
+  "say": "Escucha el sonido.",
+  "kind": "voz"
+ },
+ {
+  "key": "Escucha otra vez.",
+  "say": "Escucha otra vez.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ese de serpiente.",
+  "say": "Ese de serpiente.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ese de silla.",
+  "say": "Ese de silla.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ese es el caballo.",
+  "say": "Ese es el caballo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ese es el cerdito.",
+  "say": "Ese es el cerdito.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ese es el cinco.",
+  "say": "Ese es el cinco.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ese es el cuatro.",
+  "say": "Ese es el cuatro.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ese es el dos.",
+  "say": "Ese es el dos.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ese es el elefante.",
+  "say": "Ese es el elefante.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ese es el gato.",
+  "say": "Ese es el gato.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ese es el león.",
+  "say": "Ese es el león.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ese es el pato.",
+  "say": "Ese es el pato.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ese es el perro.",
+  "say": "Ese es el perro.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ese es el pollito.",
+  "say": "Ese es el pollito.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ese es el tres.",
+  "say": "Ese es el tres.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ese es el uno.",
+  "say": "Ese es el uno.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ese es la abeja.",
+  "say": "Ese es la abeja.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ese es la oveja.",
+  "say": "Ese es la oveja.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ese es la rana.",
+  "say": "Ese es la rana.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ese es la vaca.",
+  "say": "Ese es la vaca.",
+  "kind": "voz"
+ },
+ {
+  "key": "Estos son los puntos de Yadiel.",
+  "say": "Estos son los puntos de Yadiel.",
+  "kind": "voz"
+ },
+ {
+  "key": "Familia.",
+  "say": "Familia.",
+  "kind": "voz"
+ },
+ {
+  "key": "Figuras.",
+  "say": "Figuras.",
+  "kind": "voz"
+ },
+ {
+  "key": "Frutas y verduras.",
+  "say": "Frutas y verduras.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ge de gato.",
+  "say": "Ge de gato.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ge de guitarra.",
+  "say": "Ge de guitarra.",
+  "kind": "voz"
+ },
+ {
+  "key": "Gris.",
+  "say": "Gris.",
+  "kind": "voz"
+ },
+ {
+  "key": "Hache de helicóptero.",
+  "say": "Hache de helicóptero.",
+  "kind": "voz"
+ },
+ {
+  "key": "Hache de hipopótamo.",
+  "say": "Hache de hipopótamo.",
+  "kind": "voz"
+ },
+ {
+  "key": "I de iguana.",
+  "say": "I de iguana.",
+  "kind": "voz"
+ },
+ {
+  "key": "I de imán.",
+  "say": "I de imán.",
+  "kind": "voz"
+ },
+ {
+  "key": "I griega de yak.",
+  "say": "I griega de yak.",
+  "kind": "voz"
+ },
+ {
+  "key": "I griega de yoyo.",
+  "say": "I griega de yoyo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Jota de jabón.",
+  "say": "Jota de jabón.",
+  "kind": "voz"
+ },
+ {
+  "key": "Jota de jirafa.",
+  "say": "Jota de jirafa.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ka de kimono.",
+  "say": "Ka de kimono.",
+  "kind": "voz"
+ },
+ {
+  "key": "Ka de koala.",
+  "say": "Ka de koala.",
+  "kind": "voz"
+ },
+ {
+  "key": "La araña es negra.",
+  "say": "La araña es negra.",
+  "kind": "voz"
+ },
+ {
+  "key": "La ballena es azul.",
+  "say": "La ballena es azul.",
+  "kind": "voz"
+ },
+ {
+  "key": "La berenjena es morada.",
+  "say": "La berenjena es morada.",
+  "kind": "voz"
+ },
+ {
+  "key": "La bola mágica es morada.",
+  "say": "La bola mágica es morada.",
+  "kind": "voz"
+ },
+ {
+  "key": "La bola ocho es negra.",
+  "say": "La bola ocho es negra.",
+  "kind": "voz"
+ },
+ {
+  "key": "La calabaza es naranja.",
+  "say": "La calabaza es naranja.",
+  "kind": "voz"
+ },
+ {
+  "key": "La catarina es roja.",
+  "say": "La catarina es roja.",
+  "kind": "voz"
+ },
+ {
+  "key": "La estrella es amarilla.",
+  "say": "La estrella es amarilla.",
+  "kind": "voz"
+ },
+ {
+  "key": "La flor es rosa.",
+  "say": "La flor es rosa.",
+  "kind": "voz"
+ },
+ {
+  "key": "La fresa es roja.",
+  "say": "La fresa es roja.",
+  "kind": "voz"
+ },
+ {
+  "key": "La galleta es café.",
+  "say": "La galleta es café.",
+  "kind": "voz"
+ },
+ {
+  "key": "La gota es azul.",
+  "say": "La gota es azul.",
+  "kind": "voz"
+ },
+ {
+  "key": "La lechuga es verde.",
+  "say": "La lechuga es verde.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra a.",
+  "say": "La letra a.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra be.",
+  "say": "La letra be.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra ce.",
+  "say": "La letra ce.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra cu.",
+  "say": "La letra cu.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra de.",
+  "say": "La letra de.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra doble uve.",
+  "say": "La letra doble uve.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra e.",
+  "say": "La letra e.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra efe.",
+  "say": "La letra efe.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra ele.",
+  "say": "La letra ele.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra eme.",
+  "say": "La letra eme.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra ene.",
+  "say": "La letra ene.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra equis.",
+  "say": "La letra equis.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra erre.",
+  "say": "La letra erre.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra ese.",
+  "say": "La letra ese.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra ge.",
+  "say": "La letra ge.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra hache.",
+  "say": "La letra hache.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra i griega.",
+  "say": "La letra i griega.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra i.",
+  "say": "La letra i.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra jota.",
+  "say": "La letra jota.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra ka.",
+  "say": "La letra ka.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra o.",
+  "say": "La letra o.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra pe.",
+  "say": "La letra pe.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra te.",
+  "say": "La letra te.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra u.",
+  "say": "La letra u.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra uve.",
+  "say": "La letra uve.",
+  "kind": "voz"
+ },
+ {
+  "key": "La letra zeta.",
+  "say": "La letra zeta.",
+  "kind": "voz"
+ },
+ {
+  "key": "La manzana es roja.",
+  "say": "La manzana es roja.",
+  "kind": "voz"
+ },
+ {
+  "key": "La naranja es naranja.",
+  "say": "La naranja es naranja.",
+  "kind": "voz"
+ },
+ {
+  "key": "La ola es azul.",
+  "say": "La ola es azul.",
+  "kind": "voz"
+ },
+ {
+  "key": "La oveja es blanca.",
+  "say": "La oveja es blanca.",
+  "kind": "voz"
+ },
+ {
+  "key": "La papa es café.",
+  "say": "La papa es café.",
+  "kind": "voz"
+ },
+ {
+  "key": "La rana es verde.",
+  "say": "La rana es verde.",
+  "kind": "voz"
+ },
+ {
+  "key": "La tortuga es verde.",
+  "say": "La tortuga es verde.",
+  "kind": "voz"
+ },
+ {
+  "key": "La uvas es morada.",
+  "say": "La uvas es morada.",
+  "kind": "voz"
+ },
+ {
+  "key": "La zanahoria es naranja.",
+  "say": "La zanahoria es naranja.",
+  "kind": "voz"
+ },
+ {
+  "key": "Letras Mágicas",
+  "say": "Letras Mágicas",
+  "kind": "voz"
+ },
+ {
+  "key": "Lleva la bolita al bote de su color.",
+  "say": "Lleva la bolita al bote de su color.",
+  "kind": "voz"
+ },
+ {
+  "key": "Mis Puntos",
+  "say": "Mis Puntos",
+  "kind": "voz"
+ },
+ {
+  "key": "Morada.",
+  "say": "Morada.",
+  "kind": "voz"
+ },
+ {
+  "key": "Morado.",
+  "say": "Morado.",
+  "kind": "voz"
+ },
+ {
+  "key": "Naranja.",
+  "say": "Naranja.",
+  "kind": "voz"
+ },
+ {
+  "key": "Negra.",
+  "say": "Negra.",
+  "kind": "voz"
+ },
+ {
+  "key": "Negro.",
+  "say": "Negro.",
+  "kind": "voz"
+ },
+ {
+  "key": "O de ojos.",
+  "say": "O de ojos.",
+  "kind": "voz"
+ },
+ {
+  "key": "O de oso.",
+  "say": "O de oso.",
+  "kind": "voz"
+ },
+ {
+  "key": "Objetos.",
+  "say": "Objetos.",
+  "kind": "voz"
+ },
+ {
+  "key": "Oleada cinco terminada.",
+  "say": "Oleada cinco terminada.",
+  "kind": "voz"
+ },
+ {
+  "key": "Oleada cuatro terminada.",
+  "say": "Oleada cuatro terminada.",
+  "kind": "voz"
+ },
+ {
+  "key": "Oleada dos terminada.",
+  "say": "Oleada dos terminada.",
+  "kind": "voz"
+ },
+ {
+  "key": "Oleada tres terminada.",
+  "say": "Oleada tres terminada.",
+  "kind": "voz"
+ },
+ {
+  "key": "Oleada uno terminada.",
+  "say": "Oleada uno terminada.",
+  "kind": "voz"
+ },
+ {
+  "key": "Pe de paraguas.",
+  "say": "Pe de paraguas.",
+  "kind": "voz"
+ },
+ {
+  "key": "Pe de perro.",
+  "say": "Pe de perro.",
+  "kind": "voz"
+ },
+ {
+  "key": "Pinta Pinta",
+  "say": "Pinta Pinta",
+  "kind": "voz"
+ },
+ {
+  "key": "Pon cada bolita en su bote.",
+  "say": "Pon cada bolita en su bote.",
+  "kind": "voz"
+ },
+ {
+  "key": "Pon los números en orden.",
+  "say": "Pon los números en orden.",
+  "kind": "voz"
+ },
+ {
+  "key": "Repite Conmigo",
+  "say": "Repite Conmigo",
+  "kind": "voz"
+ },
+ {
+  "key": "Repite conmigo.",
+  "say": "Repite conmigo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Roja.",
+  "say": "Roja.",
+  "kind": "voz"
+ },
+ {
+  "key": "Rojo.",
+  "say": "Rojo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Rosa.",
+  "say": "Rosa.",
+  "kind": "voz"
+ },
+ {
+  "key": "Salva la Fruta",
+  "say": "Salva la Fruta",
+  "kind": "voz"
+ },
+ {
+  "key": "Sigue la letra con tu dedito.",
+  "say": "Sigue la letra con tu dedito.",
+  "kind": "voz"
+ },
+ {
+  "key": "Te de tambor.",
+  "say": "Te de tambor.",
+  "kind": "voz"
+ },
+ {
+  "key": "Te de tortuga.",
+  "say": "Te de tortuga.",
+  "kind": "voz"
+ },
+ {
+  "key": "Terminaste.",
+  "say": "Terminaste.",
+  "kind": "voz"
+ },
+ {
+  "key": "Toca cada uno.",
+  "say": "Toca cada uno.",
+  "kind": "voz"
+ },
+ {
+  "key": "Toca el animal que lo hace.",
+  "say": "Toca el animal que lo hace.",
+  "kind": "voz"
+ },
+ {
+  "key": "Toca la fruta antes de que caiga.",
+  "say": "Toca la fruta antes de que caiga.",
+  "kind": "voz"
+ },
+ {
+  "key": "Toca los objetos de ese color.",
+  "say": "Toca los objetos de ese color.",
+  "kind": "voz"
+ },
+ {
+  "key": "Toca para contar.",
+  "say": "Toca para contar.",
+  "kind": "voz"
+ },
+ {
+  "key": "Tres.",
+  "say": "Tres.",
+  "kind": "voz"
+ },
+ {
+  "key": "U de unicornio.",
+  "say": "U de unicornio.",
+  "kind": "voz"
+ },
+ {
+  "key": "U de uvas.",
+  "say": "U de uvas.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un aguacate.",
+  "say": "Un aguacate.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un avión.",
+  "say": "Un avión.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un balón.",
+  "say": "Un balón.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un brócoli.",
+  "say": "Un brócoli.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un caballo.",
+  "say": "Un caballo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un carro.",
+  "say": "Un carro.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un cerdito.",
+  "say": "Un cerdito.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un cohete.",
+  "say": "Un cohete.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un conejo.",
+  "say": "Un conejo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un corazón.",
+  "say": "Un corazón.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un cuadrado.",
+  "say": "Un cuadrado.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un círculo.",
+  "say": "Un círculo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un durazno.",
+  "say": "Un durazno.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un elefante.",
+  "say": "Un elefante.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un elote.",
+  "say": "Un elote.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un gato.",
+  "say": "Un gato.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un globo.",
+  "say": "Un globo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un león.",
+  "say": "Un león.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un limón.",
+  "say": "Un limón.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un oso de peluche.",
+  "say": "Un oso de peluche.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un oso.",
+  "say": "Un oso.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un paraguas.",
+  "say": "Un paraguas.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un perro.",
+  "say": "Un perro.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un pez.",
+  "say": "Un pez.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un plátano.",
+  "say": "Un plátano.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un pollito.",
+  "say": "Un pollito.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un rectángulo.",
+  "say": "Un rectángulo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un regalo.",
+  "say": "Un regalo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un reloj.",
+  "say": "Un reloj.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un rombo.",
+  "say": "Un rombo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un tomate.",
+  "say": "Un tomate.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un triángulo.",
+  "say": "Un triángulo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Un zapato.",
+  "say": "Un zapato.",
+  "kind": "voz"
+ },
+ {
+  "key": "Una berenjena.",
+  "say": "Una berenjena.",
+  "kind": "voz"
+ },
+ {
+  "key": "Una bicicleta.",
+  "say": "Una bicicleta.",
+  "kind": "voz"
+ },
+ {
+  "key": "Una campana.",
+  "say": "Una campana.",
+  "kind": "voz"
+ },
+ {
+  "key": "Una casa.",
+  "say": "Una casa.",
+  "kind": "voz"
+ },
+ {
+  "key": "Una corona.",
+  "say": "Una corona.",
+  "kind": "voz"
+ },
+ {
+  "key": "Una estrella.",
+  "say": "Una estrella.",
+  "kind": "voz"
+ },
+ {
+  "key": "Una fresa.",
+  "say": "Una fresa.",
+  "kind": "voz"
+ },
+ {
+  "key": "Una guitarra.",
+  "say": "Una guitarra.",
+  "kind": "voz"
+ },
+ {
+  "key": "Una manzana.",
+  "say": "Una manzana.",
+  "kind": "voz"
+ },
+ {
+  "key": "Una mariposa.",
+  "say": "Una mariposa.",
+  "kind": "voz"
+ },
+ {
+  "key": "Una naranja.",
+  "say": "Una naranja.",
+  "kind": "voz"
+ },
+ {
+  "key": "Una pera.",
+  "say": "Una pera.",
+  "kind": "voz"
+ },
+ {
+  "key": "Una piña.",
+  "say": "Una piña.",
+  "kind": "voz"
+ },
+ {
+  "key": "Una rana.",
+  "say": "Una rana.",
+  "kind": "voz"
+ },
+ {
+  "key": "Una sandía.",
+  "say": "Una sandía.",
+  "kind": "voz"
+ },
+ {
+  "key": "Una tortuga.",
+  "say": "Una tortuga.",
+  "kind": "voz"
+ },
+ {
+  "key": "Una trompeta.",
+  "say": "Una trompeta.",
+  "kind": "voz"
+ },
+ {
+  "key": "Una vaca.",
+  "say": "Una vaca.",
+  "kind": "voz"
+ },
+ {
+  "key": "Una zanahoria.",
+  "say": "Una zanahoria.",
+  "kind": "voz"
+ },
+ {
+  "key": "Uno.",
+  "say": "Uno.",
+  "kind": "voz"
+ },
+ {
+  "key": "Uve de vaca.",
+  "say": "Uve de vaca.",
+  "kind": "voz"
+ },
+ {
+  "key": "Uve de violín.",
+  "say": "Uve de violín.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra a.",
+  "say": "Vamos a repetir la letra a.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra be.",
+  "say": "Vamos a repetir la letra be.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra ce.",
+  "say": "Vamos a repetir la letra ce.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra cu.",
+  "say": "Vamos a repetir la letra cu.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra de.",
+  "say": "Vamos a repetir la letra de.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra doble uve.",
+  "say": "Vamos a repetir la letra doble uve.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra e.",
+  "say": "Vamos a repetir la letra e.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra efe.",
+  "say": "Vamos a repetir la letra efe.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra ele.",
+  "say": "Vamos a repetir la letra ele.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra eme.",
+  "say": "Vamos a repetir la letra eme.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra ene.",
+  "say": "Vamos a repetir la letra ene.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra equis.",
+  "say": "Vamos a repetir la letra equis.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra erre.",
+  "say": "Vamos a repetir la letra erre.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra ese.",
+  "say": "Vamos a repetir la letra ese.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra ge.",
+  "say": "Vamos a repetir la letra ge.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra hache.",
+  "say": "Vamos a repetir la letra hache.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra i griega.",
+  "say": "Vamos a repetir la letra i griega.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra i.",
+  "say": "Vamos a repetir la letra i.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra jota.",
+  "say": "Vamos a repetir la letra jota.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra ka.",
+  "say": "Vamos a repetir la letra ka.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra o.",
+  "say": "Vamos a repetir la letra o.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra pe.",
+  "say": "Vamos a repetir la letra pe.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra te.",
+  "say": "Vamos a repetir la letra te.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra u.",
+  "say": "Vamos a repetir la letra u.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra uve.",
+  "say": "Vamos a repetir la letra uve.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la letra zeta.",
+  "say": "Vamos a repetir la letra zeta.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra Yadiel.",
+  "say": "Vamos a repetir la palabra Yadiel.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra abeja.",
+  "say": "Vamos a repetir la palabra abeja.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra abuela.",
+  "say": "Vamos a repetir la palabra abuela.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra abuelo.",
+  "say": "Vamos a repetir la palabra abuelo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra amarillo.",
+  "say": "Vamos a repetir la palabra amarillo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra azul.",
+  "say": "Vamos a repetir la palabra azul.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra ballena.",
+  "say": "Vamos a repetir la palabra ballena.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra bebé.",
+  "say": "Vamos a repetir la palabra bebé.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra blanco.",
+  "say": "Vamos a repetir la palabra blanco.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra caballo.",
+  "say": "Vamos a repetir la palabra caballo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra café.",
+  "say": "Vamos a repetir la palabra café.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra cerdito.",
+  "say": "Vamos a repetir la palabra cerdito.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra conejo.",
+  "say": "Vamos a repetir la palabra conejo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra delfín.",
+  "say": "Vamos a repetir la palabra delfín.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra elefante.",
+  "say": "Vamos a repetir la palabra elefante.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra gato.",
+  "say": "Vamos a repetir la palabra gato.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra gris.",
+  "say": "Vamos a repetir la palabra gris.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra hermana.",
+  "say": "Vamos a repetir la palabra hermana.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra hermano.",
+  "say": "Vamos a repetir la palabra hermano.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra jirafa.",
+  "say": "Vamos a repetir la palabra jirafa.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra león.",
+  "say": "Vamos a repetir la palabra león.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra mamá.",
+  "say": "Vamos a repetir la palabra mamá.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra mariposa.",
+  "say": "Vamos a repetir la palabra mariposa.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra mono.",
+  "say": "Vamos a repetir la palabra mono.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra morado.",
+  "say": "Vamos a repetir la palabra morado.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra naranja.",
+  "say": "Vamos a repetir la palabra naranja.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra negro.",
+  "say": "Vamos a repetir la palabra negro.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra oso.",
+  "say": "Vamos a repetir la palabra oso.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra papá.",
+  "say": "Vamos a repetir la palabra papá.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra pato.",
+  "say": "Vamos a repetir la palabra pato.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra perro.",
+  "say": "Vamos a repetir la palabra perro.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra pez.",
+  "say": "Vamos a repetir la palabra pez.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra pollito.",
+  "say": "Vamos a repetir la palabra pollito.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra primo.",
+  "say": "Vamos a repetir la palabra primo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra rana.",
+  "say": "Vamos a repetir la palabra rana.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra rojo.",
+  "say": "Vamos a repetir la palabra rojo.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra rosa.",
+  "say": "Vamos a repetir la palabra rosa.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra tortuga.",
+  "say": "Vamos a repetir la palabra tortuga.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra tía.",
+  "say": "Vamos a repetir la palabra tía.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra tío.",
+  "say": "Vamos a repetir la palabra tío.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra vaca.",
+  "say": "Vamos a repetir la palabra vaca.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la palabra verde.",
+  "say": "Vamos a repetir la palabra verde.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la vocal a.",
+  "say": "Vamos a repetir la vocal a.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la vocal e.",
+  "say": "Vamos a repetir la vocal e.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la vocal i.",
+  "say": "Vamos a repetir la vocal i.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la vocal o.",
+  "say": "Vamos a repetir la vocal o.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a repetir la vocal u.",
+  "say": "Vamos a repetir la vocal u.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vamos a salvar la fruta.",
+  "say": "Vamos a salvar la fruta.",
+  "kind": "voz"
+ },
+ {
+  "key": "Verde.",
+  "say": "Verde.",
+  "kind": "voz"
+ },
+ {
+  "key": "Vocales.",
+  "say": "Vocales.",
+  "kind": "voz"
+ },
+ {
+  "key": "Zeta de zapato.",
+  "say": "Zeta de zapato.",
+  "kind": "voz"
+ },
+ {
+  "key": "Zeta de zebra.",
+  "say": "Zeta de zebra.",
+  "kind": "voz"
+ },
+ {
+  "key": "a",
+  "say": "a",
+  "kind": "voz"
+ },
+ {
+  "key": "a, be, ja.",
+  "say": "a, bee, jaa.",
+  "kind": "voz"
+ },
+ {
+  "key": "a, bue, la.",
+  "say": "a, bue, laa.",
+  "kind": "voz"
+ },
+ {
+  "key": "a, bue, lo.",
+  "say": "a, bue, loo.",
+  "kind": "voz"
+ },
+ {
+  "key": "a, ma, ri, llo.",
+  "say": "a, maa, rii, llo.",
+  "kind": "voz"
+ },
+ {
+  "key": "a, zul.",
+  "say": "a, zul.",
+  "kind": "voz"
+ },
+ {
+  "key": "a.",
+  "say": "a.",
+  "kind": "voz"
+ },
+ {
+  "key": "abeja",
+  "say": "abeja",
+  "kind": "voz"
+ },
+ {
+  "key": "abuela",
+  "say": "abuela",
+  "kind": "voz"
+ },
+ {
+  "key": "abuelo",
+  "say": "abuelo",
+  "kind": "voz"
+ },
+ {
+  "key": "amarillo",
+  "say": "amarillo",
+  "kind": "voz"
+ },
+ {
+  "key": "azul",
+  "say": "azul",
+  "kind": "voz"
+ },
+ {
+  "key": "ba",
+  "say": "baa",
+  "kind": "voz"
+ },
+ {
+  "key": "ba, lle, na.",
+  "say": "baa, lle, naa.",
+  "kind": "voz"
+ },
+ {
+  "key": "ballena",
+  "say": "ballena",
+  "kind": "voz"
+ },
+ {
+  "key": "be",
+  "say": "bee",
+  "kind": "voz"
+ },
+ {
+  "key": "be, bé.",
+  "say": "bee, bé.",
+  "kind": "voz"
+ },
+ {
+  "key": "be.",
+  "say": "be.",
+  "kind": "voz"
+ },
+ {
+  "key": "bebé",
+  "say": "bebé",
+  "kind": "voz"
+ },
+ {
+  "key": "blan",
+  "say": "blan",
+  "kind": "voz"
+ },
+ {
+  "key": "blan, co.",
+  "say": "blan, coo.",
+  "kind": "voz"
+ },
+ {
+  "key": "blanco",
+  "say": "blanco",
+  "kind": "voz"
+ },
+ {
+  "key": "ble",
+  "say": "ble",
+  "kind": "voz"
+ },
+ {
+  "key": "bue",
+  "say": "bue",
+  "kind": "voz"
+ },
+ {
+  "key": "bé",
+  "say": "bé",
+  "kind": "voz"
+ },
+ {
+  "key": "ca",
+  "say": "caa",
+  "kind": "voz"
+ },
+ {
+  "key": "ca, ba, llo.",
+  "say": "caa, baa, llo.",
+  "kind": "voz"
+ },
+ {
+  "key": "ca, fé.",
+  "say": "caa, fé.",
+  "kind": "voz"
+ },
+ {
+  "key": "caballo",
+  "say": "caballo",
+  "kind": "voz"
+ },
+ {
+  "key": "café",
+  "say": "café",
+  "kind": "voz"
+ },
+ {
+  "key": "ce",
+  "say": "cee",
+  "kind": "voz"
+ },
+ {
+  "key": "ce.",
+  "say": "ce.",
+  "kind": "voz"
+ },
+ {
+  "key": "cer",
+  "say": "cer",
+  "kind": "voz"
+ },
+ {
+  "key": "cer, di, to.",
+  "say": "cer, dii, too.",
+  "kind": "voz"
+ },
+ {
+  "key": "cerdito",
+  "say": "cerdito",
+  "kind": "voz"
+ },
+ {
+  "key": "che",
+  "say": "che",
+  "kind": "voz"
+ },
+ {
+  "key": "co",
+  "say": "coo",
+  "kind": "voz"
+ },
+ {
+  "key": "co, ne, jo.",
+  "say": "coo, nee, joo.",
+  "kind": "voz"
+ },
+ {
+  "key": "conejo",
+  "say": "conejo",
+  "kind": "voz"
+ },
+ {
+  "key": "cu",
+  "say": "cuu",
+  "kind": "voz"
+ },
+ {
+  "key": "cu.",
+  "say": "cu.",
+  "kind": "voz"
+ },
+ {
+  "key": "de",
+  "say": "dee",
+  "kind": "voz"
+ },
+ {
+  "key": "de.",
+  "say": "de.",
+  "kind": "voz"
+ },
+ {
+  "key": "del",
+  "say": "del",
+  "kind": "voz"
+ },
+ {
+  "key": "del, fín.",
+  "say": "del, fín.",
+  "kind": "voz"
+ },
+ {
+  "key": "delfín",
+  "say": "delfín",
+  "kind": "voz"
+ },
+ {
+  "key": "di",
+  "say": "dii",
+  "kind": "voz"
+ },
+ {
+  "key": "diel",
+  "say": "diel",
+  "kind": "voz"
+ },
+ {
+  "key": "do",
+  "say": "doo",
+  "kind": "voz"
+ },
+ {
+  "key": "do, ble, u, ve.",
+  "say": "doo, ble, u, vee.",
+  "kind": "voz"
+ },
+ {
+  "key": "doble uve",
+  "say": "doble uve",
+  "kind": "voz"
+ },
+ {
+  "key": "e",
+  "say": "e",
+  "kind": "voz"
+ },
+ {
+  "key": "e, fe.",
+  "say": "e, fee.",
+  "kind": "voz"
+ },
+ {
+  "key": "e, le, fan, te.",
+  "say": "e, lee, fan, tee.",
+  "kind": "voz"
+ },
+ {
+  "key": "e, le.",
+  "say": "e, lee.",
+  "kind": "voz"
+ },
+ {
+  "key": "e, me.",
+  "say": "e, mee.",
+  "kind": "voz"
+ },
+ {
+  "key": "e, ne.",
+  "say": "e, nee.",
+  "kind": "voz"
+ },
+ {
+  "key": "e, quis.",
+  "say": "e, quis.",
+  "kind": "voz"
+ },
+ {
+  "key": "e, rre.",
+  "say": "e, rre.",
+  "kind": "voz"
+ },
+ {
+  "key": "e, se.",
+  "say": "e, see.",
+  "kind": "voz"
+ },
+ {
+  "key": "e.",
+  "say": "e.",
+  "kind": "voz"
+ },
+ {
+  "key": "efe",
+  "say": "efe",
+  "kind": "voz"
+ },
+ {
+  "key": "ele",
+  "say": "ele",
+  "kind": "voz"
+ },
+ {
+  "key": "elefante",
+  "say": "elefante",
+  "kind": "voz"
+ },
+ {
+  "key": "eme",
+  "say": "eme",
+  "kind": "voz"
+ },
+ {
+  "key": "ene",
+  "say": "ene",
+  "kind": "voz"
+ },
+ {
+  "key": "equis",
+  "say": "equis",
+  "kind": "voz"
+ },
+ {
+  "key": "erre",
+  "say": "erre",
+  "kind": "voz"
+ },
+ {
+  "key": "ese",
+  "say": "ese",
+  "kind": "voz"
+ },
+ {
+  "key": "fa",
+  "say": "faa",
+  "kind": "voz"
+ },
+ {
+  "key": "fan",
+  "say": "fan",
+  "kind": "voz"
+ },
+ {
+  "key": "fe",
+  "say": "fee",
+  "kind": "voz"
+ },
+ {
+  "key": "fé",
+  "say": "fé",
+  "kind": "voz"
+ },
+ {
+  "key": "fín",
+  "say": "fín",
+  "kind": "voz"
+ },
+ {
+  "key": "ga",
+  "say": "gaa",
+  "kind": "voz"
+ },
+ {
+  "key": "ga, to.",
+  "say": "gaa, too.",
+  "kind": "voz"
+ },
+ {
+  "key": "gato",
+  "say": "gato",
+  "kind": "voz"
+ },
+ {
+  "key": "ge",
+  "say": "gee",
+  "kind": "voz"
+ },
+ {
+  "key": "ge.",
+  "say": "ge.",
+  "kind": "voz"
+ },
+ {
+  "key": "grie",
+  "say": "grie",
+  "kind": "voz"
+ },
+ {
+  "key": "gris",
+  "say": "gris",
+  "kind": "voz"
+ },
+ {
+  "key": "gris.",
+  "say": "gris.",
+  "kind": "voz"
+ },
+ {
+  "key": "gro",
+  "say": "gro",
+  "kind": "voz"
+ },
+ {
+  "key": "ha",
+  "say": "haa",
+  "kind": "voz"
+ },
+ {
+  "key": "ha, che.",
+  "say": "haa, che.",
+  "kind": "voz"
+ },
+ {
+  "key": "hache",
+  "say": "hache",
+  "kind": "voz"
+ },
+ {
+  "key": "her",
+  "say": "her",
+  "kind": "voz"
+ },
+ {
+  "key": "her, ma, na.",
+  "say": "her, maa, naa.",
+  "kind": "voz"
+ },
+ {
+  "key": "her, ma, no.",
+  "say": "her, maa, noo.",
+  "kind": "voz"
+ },
+ {
+  "key": "hermana",
+  "say": "hermana",
+  "kind": "voz"
+ },
+ {
+  "key": "hermano",
+  "say": "hermano",
+  "kind": "voz"
+ },
+ {
+  "key": "i",
+  "say": "i",
+  "kind": "voz"
+ },
+ {
+  "key": "i griega",
+  "say": "i griega",
+  "kind": "voz"
+ },
+ {
+  "key": "i, grie, ga.",
+  "say": "i, grie, gaa.",
+  "kind": "voz"
+ },
+ {
+  "key": "i.",
+  "say": "i.",
+  "kind": "voz"
+ },
+ {
+  "key": "ja",
+  "say": "jaa",
+  "kind": "voz"
+ },
+ {
+  "key": "ji",
+  "say": "jii",
+  "kind": "voz"
+ },
+ {
+  "key": "ji, ra, fa.",
+  "say": "jii, raa, faa.",
+  "kind": "voz"
+ },
+ {
+  "key": "jirafa",
+  "say": "jirafa",
+  "kind": "voz"
+ },
+ {
+  "key": "jo",
+  "say": "joo",
+  "kind": "voz"
+ },
+ {
+  "key": "jo, ta.",
+  "say": "joo, taa.",
+  "kind": "voz"
+ },
+ {
+  "key": "jota",
+  "say": "jota",
+  "kind": "voz"
+ },
+ {
+  "key": "ka",
+  "say": "kaa",
+  "kind": "voz"
+ },
+ {
+  "key": "ka.",
+  "say": "ka.",
+  "kind": "voz"
+ },
+ {
+  "key": "la",
+  "say": "laa",
+  "kind": "voz"
+ },
+ {
+  "key": "le",
+  "say": "lee",
+  "kind": "voz"
+ },
+ {
+  "key": "le, ón.",
+  "say": "lee, ón.",
+  "kind": "voz"
+ },
+ {
+  "key": "león",
+  "say": "león",
+  "kind": "voz"
+ },
+ {
+  "key": "lle",
+  "say": "lle",
+  "kind": "voz"
+ },
+ {
+  "key": "lli",
+  "say": "lli",
+  "kind": "voz"
+ },
+ {
+  "key": "llo",
+  "say": "llo",
+  "kind": "voz"
+ },
+ {
+  "key": "lo",
+  "say": "loo",
+  "kind": "voz"
+ },
+ {
+  "key": "ma",
+  "say": "maa",
+  "kind": "voz"
+ },
+ {
+  "key": "ma, má.",
+  "say": "maa, má.",
+  "kind": "voz"
+ },
+ {
+  "key": "ma, ri, po, sa.",
+  "say": "maa, rii, poo, saa.",
+  "kind": "voz"
+ },
+ {
+  "key": "mamá",
+  "say": "mamá",
+  "kind": "voz"
+ },
+ {
+  "key": "mariposa",
+  "say": "mariposa",
+  "kind": "voz"
+ },
+ {
+  "key": "me",
+  "say": "mee",
+  "kind": "voz"
+ },
+ {
+  "key": "mo",
+  "say": "moo",
+  "kind": "voz"
+ },
+ {
+  "key": "mo, no.",
+  "say": "moo, noo.",
+  "kind": "voz"
+ },
+ {
+  "key": "mo, ra, do.",
+  "say": "moo, raa, doo.",
+  "kind": "voz"
+ },
+ {
+  "key": "mono",
+  "say": "mono",
+  "kind": "voz"
+ },
+ {
+  "key": "morado",
+  "say": "morado",
+  "kind": "voz"
+ },
+ {
+  "key": "má",
+  "say": "má",
+  "kind": "voz"
+ },
+ {
+  "key": "na",
+  "say": "naa",
+  "kind": "voz"
+ },
+ {
+  "key": "na, ran, ja.",
+  "say": "naa, ran, jaa.",
+  "kind": "voz"
+ },
+ {
+  "key": "naranja",
+  "say": "naranja",
+  "kind": "voz"
+ },
+ {
+  "key": "ne",
+  "say": "nee",
+  "kind": "voz"
+ },
+ {
+  "key": "ne, gro.",
+  "say": "nee, gro.",
+  "kind": "voz"
+ },
+ {
+  "key": "negro",
+  "say": "negro",
+  "kind": "voz"
+ },
+ {
+  "key": "no",
+  "say": "noo",
+  "kind": "voz"
+ },
+ {
+  "key": "o",
+  "say": "o",
+  "kind": "voz"
+ },
+ {
+  "key": "o, so.",
+  "say": "o, soo.",
+  "kind": "voz"
+ },
+ {
+  "key": "o.",
+  "say": "o.",
+  "kind": "voz"
+ },
+ {
+  "key": "oso",
+  "say": "oso",
+  "kind": "voz"
+ },
+ {
+  "key": "pa",
+  "say": "paa",
+  "kind": "voz"
+ },
+ {
+  "key": "pa, pá.",
+  "say": "paa, pá.",
+  "kind": "voz"
+ },
+ {
+  "key": "pa, to.",
+  "say": "paa, too.",
+  "kind": "voz"
+ },
+ {
+  "key": "papá",
+  "say": "papá",
+  "kind": "voz"
+ },
+ {
+  "key": "pato",
+  "say": "pato",
+  "kind": "voz"
+ },
+ {
+  "key": "pe",
+  "say": "pee",
+  "kind": "voz"
+ },
+ {
+  "key": "pe, rro.",
+  "say": "pee, rro.",
+  "kind": "voz"
+ },
+ {
+  "key": "pe.",
+  "say": "pe.",
+  "kind": "voz"
+ },
+ {
+  "key": "perro",
+  "say": "perro",
+  "kind": "voz"
+ },
+ {
+  "key": "pez",
+  "say": "pez",
+  "kind": "voz"
+ },
+ {
+  "key": "pez.",
+  "say": "pez.",
+  "kind": "voz"
+ },
+ {
+  "key": "po",
+  "say": "poo",
+  "kind": "voz"
+ },
+ {
+  "key": "po, lli, to.",
+  "say": "poo, lli, too.",
+  "kind": "voz"
+ },
+ {
+  "key": "pollito",
+  "say": "pollito",
+  "kind": "voz"
+ },
+ {
+  "key": "pri",
+  "say": "pri",
+  "kind": "voz"
+ },
+ {
+  "key": "pri, mo.",
+  "say": "pri, moo.",
+  "kind": "voz"
+ },
+ {
+  "key": "primo",
+  "say": "primo",
+  "kind": "voz"
+ },
+ {
+  "key": "pá",
+  "say": "pá",
+  "kind": "voz"
+ },
+ {
+  "key": "quis",
+  "say": "quis",
+  "kind": "voz"
+ },
+ {
+  "key": "ra",
+  "say": "raa",
+  "kind": "voz"
+ },
+ {
+  "key": "ra, na.",
+  "say": "raa, naa.",
+  "kind": "voz"
+ },
+ {
+  "key": "ran",
+  "say": "ran",
+  "kind": "voz"
+ },
+ {
+  "key": "rana",
+  "say": "rana",
+  "kind": "voz"
+ },
+ {
+  "key": "ri",
+  "say": "rii",
+  "kind": "voz"
+ },
+ {
+  "key": "ro",
+  "say": "roo",
+  "kind": "voz"
+ },
+ {
+  "key": "ro, jo.",
+  "say": "roo, joo.",
+  "kind": "voz"
+ },
+ {
+  "key": "ro, sa.",
+  "say": "roo, saa.",
+  "kind": "voz"
+ },
+ {
+  "key": "rojo",
+  "say": "rojo",
+  "kind": "voz"
+ },
+ {
+  "key": "rosa",
+  "say": "rosa",
+  "kind": "voz"
+ },
+ {
+  "key": "rre",
+  "say": "rre",
+  "kind": "voz"
+ },
+ {
+  "key": "rro",
+  "say": "rro",
+  "kind": "voz"
+ },
+ {
+  "key": "sa",
+  "say": "saa",
+  "kind": "voz"
+ },
+ {
+  "key": "se",
+  "say": "see",
+  "kind": "voz"
+ },
+ {
+  "key": "so",
+  "say": "soo",
+  "kind": "voz"
+ },
+ {
+  "key": "ta",
+  "say": "taa",
+  "kind": "voz"
+ },
+ {
+  "key": "te",
+  "say": "tee",
+  "kind": "voz"
+ },
+ {
+  "key": "te.",
+  "say": "te.",
+  "kind": "voz"
+ },
+ {
+  "key": "to",
+  "say": "too",
+  "kind": "voz"
+ },
+ {
+  "key": "tor",
+  "say": "tor",
+  "kind": "voz"
+ },
+ {
+  "key": "tor, tu, ga.",
+  "say": "tor, tuu, gaa.",
+  "kind": "voz"
+ },
+ {
+  "key": "tortuga",
+  "say": "tortuga",
+  "kind": "voz"
+ },
+ {
+  "key": "tu",
+  "say": "tuu",
+  "kind": "voz"
+ },
+ {
+  "key": "tí",
+  "say": "tí",
+  "kind": "voz"
+ },
+ {
+  "key": "tí, a.",
+  "say": "tí, a.",
+  "kind": "voz"
+ },
+ {
+  "key": "tí, o.",
+  "say": "tí, o.",
+  "kind": "voz"
+ },
+ {
+  "key": "tía",
+  "say": "tía",
+  "kind": "voz"
+ },
+ {
+  "key": "tío",
+  "say": "tío",
+  "kind": "voz"
+ },
+ {
+  "key": "u",
+  "say": "u",
+  "kind": "voz"
+ },
+ {
+  "key": "u, ve.",
+  "say": "u, vee.",
+  "kind": "voz"
+ },
+ {
+  "key": "u.",
+  "say": "u.",
+  "kind": "voz"
+ },
+ {
+  "key": "uve",
+  "say": "uve",
+  "kind": "voz"
+ },
+ {
+  "key": "va",
+  "say": "vaa",
+  "kind": "voz"
+ },
+ {
+  "key": "va, ca.",
+  "say": "vaa, caa.",
+  "kind": "voz"
+ },
+ {
+  "key": "vaca",
+  "say": "vaca",
+  "kind": "voz"
+ },
+ {
+  "key": "ve",
+  "say": "vee",
+  "kind": "voz"
+ },
+ {
+  "key": "ver",
+  "say": "ver",
+  "kind": "voz"
+ },
+ {
+  "key": "ver, de.",
+  "say": "ver, dee.",
+  "kind": "voz"
+ },
+ {
+  "key": "verde",
+  "say": "verde",
+  "kind": "voz"
+ },
+ {
+  "key": "ya",
+  "say": "yaa",
+  "kind": "voz"
+ },
+ {
+  "key": "ya, diel.",
+  "say": "yaa, diel.",
+  "kind": "voz"
+ },
+ {
+  "key": "yadiel",
+  "say": "yadiel",
+  "kind": "voz"
+ },
+ {
+  "key": "ze",
+  "say": "zee",
+  "kind": "voz"
+ },
+ {
+  "key": "ze, ta.",
+  "say": "zee, taa.",
+  "kind": "voz"
+ },
+ {
+  "key": "zeta",
+  "say": "zeta",
+  "kind": "voz"
+ },
+ {
+  "key": "zul",
+  "say": "zul",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Amarillo!",
+  "say": "¡Amarillo!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Así se dice!",
+  "say": "¡Así se dice!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Azul!",
+  "say": "¡Azul!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Beee!",
+  "say": "¡Beee!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Blanco!",
+  "say": "¡Blanco!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Bravo!",
+  "say": "¡Bravo!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Bravo, Yadiel!",
+  "say": "¡Bravo, Yadiel!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Busca todo lo amarillo!",
+  "say": "¡Busca todo lo amarillo!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Busca todo lo azul!",
+  "say": "¡Busca todo lo azul!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Busca todo lo blanco!",
+  "say": "¡Busca todo lo blanco!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Busca todo lo café!",
+  "say": "¡Busca todo lo café!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Busca todo lo gris!",
+  "say": "¡Busca todo lo gris!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Busca todo lo morado!",
+  "say": "¡Busca todo lo morado!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Busca todo lo naranja!",
+  "say": "¡Busca todo lo naranja!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Busca todo lo negro!",
+  "say": "¡Busca todo lo negro!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Busca todo lo rojo!",
+  "say": "¡Busca todo lo rojo!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Busca todo lo rosa!",
+  "say": "¡Busca todo lo rosa!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Busca todo lo verde!",
+  "say": "¡Busca todo lo verde!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Bzzz!",
+  "say": "¡Bzzz!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Café!",
+  "say": "¡Café!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Cinco flores!",
+  "say": "¡Cinco flores!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Croac, croac!",
+  "say": "¡Croac, croac!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Cuac, cuac!",
+  "say": "¡Cuac, cuac!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Cuatro estrellas!",
+  "say": "¡Cuatro estrellas!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Dos pollitos!",
+  "say": "¡Dos pollitos!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El balón naranja!",
+  "say": "¡El balón naranja!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El brócoli verde!",
+  "say": "¡El brócoli verde!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El caballo!",
+  "say": "¡El caballo!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El carro rojo!",
+  "say": "¡El carro rojo!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El cerdito rosa!",
+  "say": "¡El cerdito rosa!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El cerdito!",
+  "say": "¡El cerdito!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El chocolate café!",
+  "say": "¡El chocolate café!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El cisne blanco!",
+  "say": "¡El cisne blanco!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El cocodrilo verde!",
+  "say": "¡El cocodrilo verde!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El corazón negro!",
+  "say": "¡El corazón negro!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El corazón rojo!",
+  "say": "¡El corazón rojo!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El círculo amarillo!",
+  "say": "¡El círculo amarillo!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El círculo azul!",
+  "say": "¡El círculo azul!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El círculo blanco!",
+  "say": "¡El círculo blanco!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El círculo café!",
+  "say": "¡El círculo café!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El círculo morado!",
+  "say": "¡El círculo morado!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El círculo naranja!",
+  "say": "¡El círculo naranja!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El círculo negro!",
+  "say": "¡El círculo negro!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El círculo rojo!",
+  "say": "¡El círculo rojo!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El círculo verde!",
+  "say": "¡El círculo verde!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El diente blanco!",
+  "say": "¡El diente blanco!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El elefante gris!",
+  "say": "¡El elefante gris!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El elefante!",
+  "say": "¡El elefante!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El elote amarillo!",
+  "say": "¡El elote amarillo!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El flamenco rosa!",
+  "say": "¡El flamenco rosa!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El gato!",
+  "say": "¡El gato!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El girasol amarillo!",
+  "say": "¡El girasol amarillo!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El huevo blanco!",
+  "say": "¡El huevo blanco!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El león!",
+  "say": "¡El león!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El limón amarillo!",
+  "say": "¡El limón amarillo!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El lobo gris!",
+  "say": "¡El lobo gris!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El mono café!",
+  "say": "¡El mono café!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El moño rosa!",
+  "say": "¡El moño rosa!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El muñeco de nieve blanco!",
+  "say": "¡El muñeco de nieve blanco!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El oso café!",
+  "say": "¡El oso café!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El pantalón azul!",
+  "say": "¡El pantalón azul!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El pato!",
+  "say": "¡El pato!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El pepino verde!",
+  "say": "¡El pepino verde!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El perro!",
+  "say": "¡El perro!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El plátano amarillo!",
+  "say": "¡El plátano amarillo!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El pollito amarillo!",
+  "say": "¡El pollito amarillo!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El pollito!",
+  "say": "¡El pollito!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El queso amarillo!",
+  "say": "¡El queso amarillo!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El ratoncito gris!",
+  "say": "¡El ratoncito gris!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El ratón gris!",
+  "say": "¡El ratón gris!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El rinoceronte gris!",
+  "say": "¡El rinoceronte gris!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El sombrero negro!",
+  "say": "¡El sombrero negro!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El tomate rojo!",
+  "say": "¡El tomate rojo!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El zorro naranja!",
+  "say": "¡El zorro naranja!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡El árbol verde!",
+  "say": "¡El árbol verde!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Empieza con el uno!",
+  "say": "¡Empieza con el uno!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Eres un campeón!",
+  "say": "¡Eres un campeón!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Eres un campeón, Yadiel!",
+  "say": "¡Eres un campeón, Yadiel!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Eso es!",
+  "say": "¡Eso es!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Eso!",
+  "say": "¡Eso!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Excelente!",
+  "say": "¡Excelente!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Excelente, Yadiel!",
+  "say": "¡Excelente, Yadiel!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Genial!",
+  "say": "¡Genial!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Gris!",
+  "say": "¡Gris!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Grrr!",
+  "say": "¡Grrr!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Guau, guau!",
+  "say": "¡Guau, guau!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Hola Yadiel!",
+  "say": "¡Hola Yadiel!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Iijijiji!",
+  "say": "¡Iijijiji!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Inténtalo otra vez, tú puedes!",
+  "say": "¡Inténtalo otra vez, tú puedes!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La abeja!",
+  "say": "¡La abeja!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La araña negra!",
+  "say": "¡La araña negra!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La ballena azul!",
+  "say": "¡La ballena azul!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La berenjena morada!",
+  "say": "¡La berenjena morada!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La bola mágica morada!",
+  "say": "¡La bola mágica morada!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La bola ocho negra!",
+  "say": "¡La bola ocho negra!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La calabaza naranja!",
+  "say": "¡La calabaza naranja!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La catarina roja!",
+  "say": "¡La catarina roja!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La estrella amarilla!",
+  "say": "¡La estrella amarilla!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La flor rosa!",
+  "say": "¡La flor rosa!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La fresa roja!",
+  "say": "¡La fresa roja!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La galleta café!",
+  "say": "¡La galleta café!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La gota azul!",
+  "say": "¡La gota azul!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La lechuga verde!",
+  "say": "¡La lechuga verde!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La manzana roja!",
+  "say": "¡La manzana roja!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La naranja naranja!",
+  "say": "¡La naranja naranja!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La ola azul!",
+  "say": "¡La ola azul!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La oveja blanca!",
+  "say": "¡La oveja blanca!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La oveja!",
+  "say": "¡La oveja!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La papa café!",
+  "say": "¡La papa café!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La rana verde!",
+  "say": "¡La rana verde!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La rana!",
+  "say": "¡La rana!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La tortuga verde!",
+  "say": "¡La tortuga verde!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La uvas morada!",
+  "say": "¡La uvas morada!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La vaca!",
+  "say": "¡La vaca!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡La zanahoria naranja!",
+  "say": "¡La zanahoria naranja!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Lo lograste!",
+  "say": "¡Lo lograste!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Miau!",
+  "say": "¡Miau!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Morado!",
+  "say": "¡Morado!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Muuu!",
+  "say": "¡Muuu!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Muy bien!",
+  "say": "¡Muy bien!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Muy bien, Yadiel!",
+  "say": "¡Muy bien, Yadiel!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Naranja!",
+  "say": "¡Naranja!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Negro!",
+  "say": "¡Negro!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Oinc, oinc!",
+  "say": "¡Oinc, oinc!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Oleada cinco!",
+  "say": "¡Oleada cinco!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Oleada cuatro!",
+  "say": "¡Oleada cuatro!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Oleada dos!",
+  "say": "¡Oleada dos!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Oleada tres!",
+  "say": "¡Oleada tres!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Oleada uno!",
+  "say": "¡Oleada uno!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Prrrr!",
+  "say": "¡Prrrr!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Pío, pío!",
+  "say": "¡Pío, pío!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Qué bien lo haces!",
+  "say": "¡Qué bien lo haces!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Qué bien!",
+  "say": "¡Qué bien!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Qué inteligente!",
+  "say": "¡Qué inteligente!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Rojo!",
+  "say": "¡Rojo!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Rosa!",
+  "say": "¡Rosa!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Tres globos!",
+  "say": "¡Tres globos!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Tú puedes!",
+  "say": "¡Tú puedes!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Una manzana!",
+  "say": "¡Una manzana!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Vamos a contar!",
+  "say": "¡Vamos a contar!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Vamos a contar, Yadiel!",
+  "say": "¡Vamos a contar, Yadiel!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Vamos!",
+  "say": "¡Vamos!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Vamos, Yadiel!",
+  "say": "¡Vamos, Yadiel!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Vamos, tú puedes!",
+  "say": "¡Vamos, tú puedes!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Verde!",
+  "say": "¡Verde!",
+  "kind": "voz"
+ },
+ {
+  "key": "¡Ánimo, tú puedes!",
+  "say": "¡Ánimo, tú puedes!",
+  "kind": "voz"
+ },
+ {
+  "key": "¿A qué bote va la bolita amarilla?",
+  "say": "¿A qué bote va la bolita amarilla?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿A qué bote va la bolita azul?",
+  "say": "¿A qué bote va la bolita azul?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿A qué bote va la bolita blanca?",
+  "say": "¿A qué bote va la bolita blanca?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿A qué bote va la bolita café?",
+  "say": "¿A qué bote va la bolita café?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿A qué bote va la bolita gris?",
+  "say": "¿A qué bote va la bolita gris?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿A qué bote va la bolita morada?",
+  "say": "¿A qué bote va la bolita morada?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿A qué bote va la bolita naranja?",
+  "say": "¿A qué bote va la bolita naranja?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿A qué bote va la bolita negra?",
+  "say": "¿A qué bote va la bolita negra?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿A qué bote va la bolita roja?",
+  "say": "¿A qué bote va la bolita roja?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿A qué bote va la bolita rosa?",
+  "say": "¿A qué bote va la bolita rosa?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿A qué bote va la bolita verde?",
+  "say": "¿A qué bote va la bolita verde?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿Cómo hace el animal?",
+  "say": "¿Cómo hace el animal?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿Dónde está lo amarillo?",
+  "say": "¿Dónde está lo amarillo?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿Dónde está lo azul?",
+  "say": "¿Dónde está lo azul?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿Dónde está lo blanco?",
+  "say": "¿Dónde está lo blanco?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿Dónde está lo café?",
+  "say": "¿Dónde está lo café?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿Dónde está lo gris?",
+  "say": "¿Dónde está lo gris?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿Dónde está lo morado?",
+  "say": "¿Dónde está lo morado?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿Dónde está lo naranja?",
+  "say": "¿Dónde está lo naranja?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿Dónde está lo negro?",
+  "say": "¿Dónde está lo negro?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿Dónde está lo rojo?",
+  "say": "¿Dónde está lo rojo?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿Dónde está lo rosa?",
+  "say": "¿Dónde está lo rosa?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿Dónde está lo verde?",
+  "say": "¿Dónde está lo verde?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿Qué quieres jugar hoy?",
+  "say": "¿Qué quieres jugar hoy?",
+  "kind": "voz"
+ },
+ {
+  "key": "¿Qué quieres jugar, Yadiel?",
+  "say": "¿Qué quieres jugar, Yadiel?",
+  "kind": "voz"
+ },
+ {
+  "key": "ón",
+  "say": "ón",
+  "kind": "voz"
+ },
+ {
+  "key": "animal:perro",
+  "kind": "sfx",
+  "prompt": "A dog barking twice, clear realistic recording, no background noise"
+ },
+ {
+  "key": "animal:gato",
+  "kind": "sfx",
+  "prompt": "A cat meowing once, clear realistic recording, no background noise"
+ },
+ {
+  "key": "animal:vaca",
+  "kind": "sfx",
+  "prompt": "A cow mooing, clear realistic recording, no background noise"
+ },
+ {
+  "key": "animal:cerdito",
+  "kind": "sfx",
+  "prompt": "A pig oinking and grunting twice, clear realistic recording, no background noise"
+ },
+ {
+  "key": "animal:pato",
+  "kind": "sfx",
+  "prompt": "A duck quacking twice, clear realistic recording, no background noise"
+ },
+ {
+  "key": "animal:pollito",
+  "kind": "sfx",
+  "prompt": "Baby chicks peeping cheerfully, clear realistic recording, no background noise"
+ },
+ {
+  "key": "animal:caballo",
+  "kind": "sfx",
+  "prompt": "A horse neighing, clear realistic recording, no background noise"
+ },
+ {
+  "key": "animal:oveja",
+  "kind": "sfx",
+  "prompt": "A sheep bleating, clear realistic recording, no background noise"
+ },
+ {
+  "key": "animal:leon",
+  "kind": "sfx",
+  "prompt": "A lion roaring, clear realistic recording, no background noise"
+ },
+ {
+  "key": "animal:rana",
+  "kind": "sfx",
+  "prompt": "A frog croaking three times, clear realistic recording, no background noise"
+ },
+ {
+  "key": "animal:elefante",
+  "kind": "sfx",
+  "prompt": "An elephant trumpeting, clear realistic recording, no background noise"
+ },
+ {
+  "key": "animal:abeja",
+  "kind": "sfx",
+  "prompt": "A bee buzzing close by, clear realistic recording, no background noise"
+ }
+]
