@@ -315,11 +315,17 @@ let CLIPS={};
 try{ fetch('audio/manifest.json').then(r=>r.ok?r.json():{}).then(j=>{ CLIPS=j||{}; }).catch(()=>{}); }catch(e){}
 const splitS=t=>(String(t).match(/[^.!?…]+[.!?…]*/g)||[String(t)]).map(x=>x.trim()).filter(Boolean);
 /* corrige sílabas que algunos motores leen mal (ej. "na" = sodio) solo en la voz de respaldo */
+function accSyl(w){
+  if(/^rr[aeiou]$/.test(w)) w=w.slice(1); /* "rro" se lee como "ro" (la r inicial ya suena fuerte); evita "erre erre o" */
+  if(w.length<2||w.length>4||/[áéíóúü]/.test(w)||(w.match(/[aeiou]+/g)||[]).length!==1) return w; /* solo sílabas de un núcleo vocálico */
+  const strong=w.search(/[aeo]/); let i=strong>=0?strong:Math.max(w.lastIndexOf('i'),w.lastIndexOf('u'));
+  return w.slice(0,i)+'áéíóú'['aeiou'.indexOf(w[i])]+w.slice(i+1);
+}
+/* sílabas sueltas: el acento fuerza al motor a leerlas como sílaba en español ("pé", "rró", "bé"), no como letras ni en inglés ("pi", "erre erre o") */
 function fixTTS(t){
-  const cv=/^[bcdfghjklmnñpqrstvwxyz][aeiou]$/;
-  if(cv.test(t)) return t+t[1];
-  if(/^[a-záéíóúñ]{1,4}(, [a-záéíóúñ]{1,4})+\.?$/.test(t)) return t.replace(/\b([bcdfghjklmnñpqrstvwxyz])([aeiou])\b/g,'$1$2$2');
-  return t;
+  const m=t.match(/^[a-záéíóúñ]+(, [a-záéíóúñ]+)*\.?$/);
+  if(!m) return t;
+  return t.replace(/[a-záéíóúñ]+/g,accSyl);
 }
 const bufCache={}; let curSrc=null;
 async function getBuf(url){
@@ -920,6 +926,7 @@ const Mic={
 const sy=s=>s.split('-');
 const ABC_SYL=[['A'],['BE'],['CE'],['DE'],['E'],['E','FE'],['GE'],['HA','CHE'],['I'],['JO','TA'],['KA'],['E','LE'],['E','ME'],['E','NE'],['O'],['PE'],['CU'],['E','RRE'],['E','SE'],['TE'],['U'],['U','VE'],['DO','BLE','U','VE'],['E','QUIS'],['I','GRIE','GA'],['ZE','TA']];
 const W5=(list)=>list.map(x=>({kind:'palabra',emo:x[0],say:x[1],syl:sy(x[2])}));
+const RNOUN={vocales:'las vocales',abc:'las letras',animales:'los animales',colores:'los colores',familia:'la familia'};
 const RCATS={
   vocales:{t:'AEI',say:'Vocales',items:'AEIOU'.split('').map(L=>({kind:'vocal',letter:L,say:L.toLowerCase(),syl:[L]}))},
   abc:{t:'ABC',say:'Abecedario',items:LETS.split('').map((L,i)=>({kind:'letra',letter:L,say:SP[i],syl:ABC_SYL[i]}))},
@@ -996,15 +1003,12 @@ function Repite(stage,token){
       if(!m) toast('Sin micrófono: toca ✔ cuando Yadiel repita');
     }
     ms.textContent=Mic.ok?'escuchando':'sin micro';
-    const noun=it.kind==='vocal'?'la vocal':it.kind==='letra'?'la letra':'la palabra';
-    const lead=(first?'¡Vamos, Yadiel! ':'')+(intro?RCATS[cat].say+'. ':''); first=false; intro=false;
-    await speak(`${lead}Vamos a repetir ${noun} ${it.say}. ${it.syl.map(x=>x.toLowerCase()).join(', ')}.`); if(!ok()) return;
-    await sleep(300); if(!ok()) return;
+    const lead=(first?'¡Vamos, Yadiel! ':'')+(intro?`Repite conmigo ${RNOUN[cat]}.`:(it.syl.length>1?'Repite conmigo.':'')); first=false; intro=false;
+    if(lead.trim()){ await speak(lead); if(!ok()) return; await sleep(250); if(!ok()) return; }
     for(let i=0;i<it.syl.length;i++){
       marks(); $$('.syl',sylsEl).forEach((t,j)=>{ if(j<i) t.classList.add('ok'); }); $$('.syl',sylsEl)[i].classList.add('cur');
       if(!await askRepeat(it.syl[i].toLowerCase(),ok,3)) return;
       $$('.syl',sylsEl)[i].classList.remove('cur'); $$('.syl',sylsEl)[i].classList.add('ok'); sfx.note(i);
-      await speak(pick(OKS),E.happy); if(!ok()) return;
     }
     if(it.syl.length>1){
       $$('.syl',sylsEl).forEach(t=>{ t.classList.remove('ok'); t.classList.add('cur'); });
@@ -1227,61 +1231,28 @@ function Scores(stage,token){
 }
 
 /* ============ MODO 8: ¿CÓMO HACE EL ANIMAL? ============ */
+/* Animales = SOLO los que tienen mp3 en la carpeta audio/ del repositorio (audio/<id>.mp3) */
 const ANIM=[
- {id:'perro',e:'🐶',n:'perro',a:'El',snd:'Guau, guau',fx:'A dog barking twice, clear realistic recording, no background noise'},
- {id:'gato',e:'🐱',n:'gato',a:'El',snd:'Miau',fx:'A cat meowing once, clear realistic recording, no background noise'},
- {id:'vaca',e:'🐮',n:'vaca',a:'La',snd:'Muuu',fx:'A cow mooing, clear realistic recording, no background noise'},
- {id:'cerdito',e:'🐷',n:'cerdito',a:'El',snd:'Oinc, oinc',fx:'A pig oinking and grunting twice, clear realistic recording, no background noise'},
- {id:'pato',e:'🦆',n:'pato',a:'El',snd:'Cuac, cuac',fx:'A duck quacking twice, clear realistic recording, no background noise'},
- {id:'pollito',e:'🐥',n:'pollito',a:'El',snd:'Pío, pío',fx:'Baby chicks peeping cheerfully, clear realistic recording, no background noise'},
- {id:'caballo',e:'🐴',n:'caballo',a:'El',snd:'Iijijiji',fx:'A horse neighing, clear realistic recording, no background noise'},
- {id:'oveja',e:'🐑',n:'oveja',a:'La',snd:'Beee',fx:'A sheep bleating, clear realistic recording, no background noise'},
- {id:'leon',e:'🦁',n:'león',a:'El',snd:'Grrr',fx:'A lion roaring, clear realistic recording, no background noise'},
- {id:'rana',e:'🐸',n:'rana',a:'La',snd:'Croac, croac',fx:'A frog croaking three times, clear realistic recording, no background noise'},
- {id:'elefante',e:'🐘',n:'elefante',a:'El',snd:'Prrrr',fx:'An elephant trumpeting, clear realistic recording, no background noise'},
- {id:'abeja',e:'🐝',n:'abeja',a:'La',snd:'Bzzz',fx:'A bee buzzing close by, clear realistic recording, no background noise'}
+ {id:'caballo',e:'🐴',n:'caballo',a:'El',snd:'Iijijiji'},
+ {id:'cerdo',e:'🐷',n:'cerdo',a:'El',snd:'Oinc, oinc'},
+ {id:'dinosaurio',e:'🦖',n:'dinosaurio',a:'El',snd:'Roaaar'},
+ {id:'elefante',e:'🐘',n:'elefante',a:'El',snd:'Prrrr'},
+ {id:'gallo',e:'🐓',n:'gallo',a:'El',snd:'Kikirikí'},
+ {id:'gato',e:'🐱',n:'gato',a:'El',snd:'Miau'},
+ {id:'leon',e:'🦁',n:'león',a:'El',snd:'Grrr'},
+ {id:'mono',e:'🐵',n:'mono',a:'El',snd:'Uu, uu, aa, aa'},
+ {id:'oveja',e:'🐑',n:'oveja',a:'La',snd:'Beee'},
+ {id:'pajaro',e:'🐦',n:'pájaro',a:'El',snd:'Pío, pío'},
+ {id:'pato',e:'🦆',n:'pato',a:'El',snd:'Cuac, cuac'},
+ {id:'perro',e:'🐶',n:'perro',a:'El',snd:'Guau, guau'},
+ {id:'pollo',e:'🐥',n:'pollo',a:'El',snd:'Pío, pío'},
+ {id:'rana',e:'🐸',n:'rana',a:'La',snd:'Croac, croac'}
 ];
-/* sonidos sintetizados de respaldo (si no hay grabaciones reales en audio/) */
-function synNote(o){
-  const a=actx(); if(!a) return 0; const t0=a.currentTime+(o.t||0), d=o.dur||.4, vol=o.vol||.3;
-  const osc=a.createOscillator(); osc.type=o.type||'sawtooth';
-  osc.frequency.setValueAtTime(o.f0,t0);
-  if(o.fm) osc.frequency.linearRampToValueAtTime(o.fm,t0+d*(o.fmAt||.5));
-  osc.frequency.linearRampToValueAtTime(o.f1||o.f0,t0+d);
-  const f=a.createBiquadFilter(); f.type=o.bp?'bandpass':'lowpass'; f.frequency.setValueAtTime(o.bp||o.lp||2000,t0); if(o.lpEnd) f.frequency.linearRampToValueAtTime(o.lpEnd,t0+d); f.Q.value=o.q||1;
-  const g=a.createGain(); g.gain.setValueAtTime(.0001,t0); g.gain.linearRampToValueAtTime(vol,t0+Math.min(.05,d/4)); g.gain.setValueAtTime(vol,t0+d*.7); g.gain.linearRampToValueAtTime(.0001,t0+d);
-  osc.connect(f); f.connect(g); g.connect(a.destination);
-  if(o.vib){ const l=a.createOscillator(), lg=a.createGain(); l.frequency.value=o.vibHz||6; lg.gain.value=o.vib; l.connect(lg); lg.connect(osc.frequency); l.start(t0); l.stop(t0+d+.05); }
-  if(o.am){ const l=a.createOscillator(), lg=a.createGain(); l.frequency.value=o.amHz||30; lg.gain.value=o.am*vol; l.connect(lg); lg.connect(g.gain); l.start(t0); l.stop(t0+d+.05); }
-  osc.start(t0); osc.stop(t0+d+.05); return (o.t||0)+d;
-}
-function synNoise(o){
-  const a=actx(); if(!a) return 0; const t0=a.currentTime+(o.t||0), d=o.dur||.5, len=Math.floor(a.sampleRate*d);
-  const buf=a.createBuffer(1,len,a.sampleRate), dat=buf.getChannelData(0); for(let i=0;i<len;i++) dat[i]=Math.random()*2-1;
-  const src=a.createBufferSource(); src.buffer=buf; const f=a.createBiquadFilter(); f.type=o.type||'bandpass'; f.frequency.value=o.f||1000; f.Q.value=o.q||1;
-  const g=a.createGain(); g.gain.setValueAtTime(.0001,t0); g.gain.linearRampToValueAtTime(o.vol||.2,t0+d*.2); g.gain.linearRampToValueAtTime(.0001,t0+d);
-  src.connect(f); f.connect(g); g.connect(a.destination); src.start(t0); return (o.t||0)+d;
-}
-const SYN={
-  perro(){ let e=0; for(const t of [0,.38]){ synNote({t,dur:.22,type:'sawtooth',f0:520,f1:260,vol:.35,lp:1800,q:2}); synNoise({t,dur:.12,f:1400,q:.8,vol:.18}); e=t+.22; } return e; },
-  gato(){ return synNote({dur:.9,type:'triangle',f0:520,fm:900,fmAt:.35,f1:420,vol:.35,bp:1500,q:1.5,vib:12,vibHz:7}); },
-  vaca(){ return synNote({dur:1.5,type:'sawtooth',f0:120,fm:105,fmAt:.4,f1:85,vol:.42,lp:700,lpEnd:350,q:3,vib:3,vibHz:5}); },
-  cerdito(){ let e=0; for(const t of [0,.4]){ synNote({t,dur:.28,type:'sawtooth',f0:180,f1:140,vol:.35,lp:900,q:3,am:.6,amHz:45}); synNoise({t,dur:.2,f:500,q:1,vol:.15}); e=t+.28; } return e; },
-  pato(){ let e=0; for(const t of [0,.35]){ e=synNote({t,dur:.22,type:'square',f0:480,f1:380,vol:.2,bp:1300,q:3,am:.5,amHz:60}); } return e; },
-  pollito(){ let e=0; for(const t of [0,.22,.44]){ e=synNote({t,dur:.12,type:'sine',f0:2600,f1:3400,vol:.25}); } return e; },
-  caballo(){ synNoise({dur:.9,f:2500,q:.7,vol:.05}); return synNote({dur:1.3,type:'sawtooth',f0:500,fm:1100,fmAt:.25,f1:350,vol:.3,lp:2500,q:2,vib:40,vibHz:14}); },
-  oveja(){ return synNote({dur:1.1,type:'sawtooth',f0:340,f1:300,vol:.3,bp:900,q:2,am:.9,amHz:28,vib:10,vibHz:5}); },
-  leon(){ synNoise({dur:1.5,f:300,q:.6,vol:.25,type:'lowpass'}); return synNote({dur:1.6,type:'sawtooth',f0:95,fm:130,fmAt:.3,f1:60,vol:.45,lp:600,lpEnd:300,q:2,am:.5,amHz:22}); },
-  rana(){ let e=0; for(const t of [0,.3,.6]){ e=synNote({t,dur:.2,type:'square',f0:170,f1:120,vol:.25,lp:700,q:4,am:.7,amHz:70}); } return e; },
-  elefante(){ return synNote({dur:1.3,type:'sawtooth',f0:350,fm:700,fmAt:.3,f1:520,vol:.3,bp:1100,q:3,vib:20,vibHz:12}); },
-  abeja(){ return synNote({dur:1.4,type:'sawtooth',f0:190,f1:210,vol:.25,bp:800,q:2,am:.8,amHz:45,vib:6,vibHz:3}); }
-};
 async function animalSound(id){
   const sid=++speakSeq; stopAudio();
   if(muted){ await sleep(500); return; }
-  const url=CLIPS['animal:'+id];
-  if(url&&await playClip(url,sid)) return;
-  const d=SYN[id]?SYN[id]():0; await sleep(d*1000+250);
+  if(await playClip('audio/'+id+'.mp3',sid)) return;
+  const a=ANIM.find(x=>x.id===id); if(a) await speak(`¡${a.snd}!`);
 }
 
 function Animal(stage,token){
@@ -1343,9 +1314,10 @@ function allPhrases(){
   COLORS.forEach(c=>{ add(`¡Busca todo lo ${c.m}!`); add(`Encontraste todo lo ${c.m}.`); add(`Busca lo ${c.m}.`); add(`¿Dónde está lo ${c.m}?`); });
   add('Toca los objetos de ese color.');
   Object.entries(OBJ).forEach(([cid,arr])=>arr.forEach(([e,n,g])=>{ const art=g==='f'?'La':'El', adj=COLOR_BY[cid][g]; add(`¡${art} ${n} ${adj}!`); add(`${art} ${n} es ${adj}.`); }));
-  Object.values(RCATS).forEach(c=>{ add(c.say+'.'); c.items.forEach(it=>{
-    const noun=it.kind==='vocal'?'la vocal':it.kind==='letra'?'la letra':'la palabra';
-    add(`Vamos a repetir ${noun} ${it.say}.`); add(it.syl.map(x=>x.toLowerCase()).join(', ')+'.'); it.syl.forEach(x=>add(x.toLowerCase())); if(it.syl.length>1) add(it.say.toLowerCase()); }); });
+  Object.values(RCATS).forEach(c=>add(c.say+'.'));
+  Object.values(RNOUN).forEach(n=>add(`Repite conmigo ${n}.`));
+  Object.values(RCATS).forEach(c=>c.items.forEach(it=>{ it.syl.forEach(x=>add(x.toLowerCase())); if(it.syl.length>1) add(it.say.toLowerCase()); }));
+  add('¡Vamos, Yadiel!');
   add('Repite conmigo.'); add('Ahora completa.');
   ['Vamos a salvar la fruta.','Toca la fruta antes de que caiga.','¡Oleada uno!','¡Vamos!','¡Tú puedes!','Terminaste.','¡Qué bien!','¡Eso!'].forEach(add);
   for(let n=2;n<=5;n++) add(`¡Oleada ${NUMW[n]}!`);
@@ -1355,8 +1327,7 @@ function allPhrases(){
   ['¡Vamos, Yadiel!','Escucha el sonido del animal.','Toca el animal que lo hace.','Escucha el sonido.','Escucha otra vez.'].forEach(add);
   ANIM.forEach(a=>{ add(`¡${a.a} ${a.n}!`); add(`¡${a.snd}!`); add(`Ese es ${a.a.toLowerCase()} ${a.n}.`); });
   const voz=[...set].sort().map(k=>({key:k,say:fixTTS(k),kind:'voz'}));
-  const sfxl=ANIM.map(a=>({key:'animal:'+a.id,kind:'sfx',prompt:a.fx}));
-  return [...voz,...sfxl];
+  return voz;
 }
 
 /* ============ NAVEGACIÓN ============ */

@@ -1,9 +1,10 @@
 /* Service worker: la app funciona sin internet una vez instalada.
    Cuando cambies archivos, sube el número de VERSION para que los celulares se actualicen. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'yadiel-' + VERSION;
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
-               'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'audio/manifest.json'];
+               'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'audio/manifest.json',
+  'audio/caballo.mp3', 'audio/cerdo.mp3', 'audio/dinosaurio.mp3', 'audio/elefante.mp3', 'audio/gallo.mp3', 'audio/gato.mp3', 'audio/leon.mp3', 'audio/mono.mp3', 'audio/oveja.mp3', 'audio/pajaro.mp3', 'audio/pato.mp3', 'audio/perro.mp3', 'audio/pollo.mp3', 'audio/rana.mp3'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE)
