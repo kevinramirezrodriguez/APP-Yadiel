@@ -1003,7 +1003,7 @@ function Repite(stage,token){
     });
   }
   /* reconocimiento de voz (si el navegador lo trae): verifica que lo dicho sea lo correcto */
-  let srOK=!!SRC, micFb=false;
+  let srOK=false /* validación por reconocimiento de voz desactivada: solo detecta que Yadiel hable */, micFb=false;
   function srListen(ok,target,onWrong){
     return new Promise(res=>{
       let done=false, rec=null, lastWrong=0;
