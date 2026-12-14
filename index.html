@@ -940,7 +940,7 @@ function speechMatches(target,alts){
       const w=phon(raw);
       if(w===tg) return true;
       if(vow){ if(raw.length<=3&&(alias[tg]||[]).includes(raw)) return true; continue; }
-      if(tg.length<=3){ if(w.length<=tg.length+1&&w.startsWith(tg)&&!/[bcdfgjklmnpqrstvxyz]$/.test(w.slice(tg.length))) return true; continue; }
+      if(tg.length<=3){ if(w.length<=tg.length+2&&w.startsWith(tg)) return true; continue; }
       const lim=tg.length>=6?2:1;
       if(w[0]===tg[0]&&lev(w,tg)<=lim) return true;
     }
@@ -998,20 +998,27 @@ function Repite(stage,token){
   }
   /* reconocimiento de voz (si el navegador lo trae): verifica que lo dicho sea lo correcto */
   let srOK=!!SRC, micFb=false;
-  function srListen(ok,target){
+  function srListen(ok,target,onWrong){
     return new Promise(res=>{
-      let done=false, rec=null;
+      let done=false, rec=null, lastWrong=0;
       const fin=r=>{ if(done) return; done=true; clearInterval(poll); try{ if(rec){ rec.onend=null; rec.abort(); } }catch(e){} res(r); };
       const poll=setInterval(()=>{ if(!ok()) fin('cancel'); else if(manual){ manual=false; fin('manual'); } },120);
       const startRec=()=>{
         if(done) return;
         try{
-          rec=new SRC(); rec.lang='es-MX'; rec.continuous=true; rec.interimResults=false; rec.maxAlternatives=5;
-          rec.onresult=e=>{ for(let i=e.resultIndex;i<e.results.length;i++){ if(!e.results[i].isFinal) continue; const alts=[]; for(let k=0;k<e.results[i].length;k++) alts.push(e.results[i][k].transcript); fin(speechMatches(target,alts)?'voice':'wrong'); return; } };
-          rec.onerror=e=>{ if(['not-allowed','service-not-allowed','audio-capture','network','language-not-supported'].includes(e.error)){ srOK=false; fin('nosr'); } };
-          rec.onend=()=>{ if(!done) setTimeout(startRec,250); };
+          rec=new SRC(); rec.lang='es-MX'; rec.continuous=true; rec.interimResults=true; rec.maxAlternatives=5;
+          rec.onresult=e=>{
+            for(let i=e.resultIndex;i<e.results.length;i++){
+              const res_=e.results[i], alts=[]; for(let k=0;k<res_.length;k++) alts.push(res_[k].transcript);
+              if(alts[0]) ms.textContent='escuché: '+alts[0].trim().slice(0,14);
+              if(speechMatches(target,alts)){ fin('voice'); return; }          /* acierta aunque aún sea parcial */
+              if(res_.isFinal&&Date.now()-lastWrong>900){ lastWrong=Date.now(); if(onWrong) onWrong(); }  /* se equivocó: sigue escuchando sin reiniciar */
+            }
+          };
+          rec.onerror=e=>{ if(['not-allowed','service-not-allowed','audio-capture','language-not-supported'].includes(e.error)){ srOK=false; fin('nosr'); } };
+          rec.onend=()=>{ if(!done) setTimeout(startRec,60); };   /* reinicio inmediato para no perder la voz */
           rec.start();
-        }catch(err){ srOK=false; fin('nosr'); }
+        }catch(err){ if(!done) setTimeout(startRec,300); }
       };
       startRec();
     });
@@ -1023,7 +1030,7 @@ function Repite(stage,token){
     try{
       while(true){
         let r='nosr';
-        if(srOK){ ms.textContent='escuchando'; r=await srListen(ok,target); }
+        if(srOK){ ms.textContent='escuchando'; r=await srListen(ok,target,()=>wrongFx(mi)); }
         if(r==='nosr'){
           if(!micFb){ micFb=true; ms.textContent='permiso…'; await Mic.start(); if(!ok()) return false; if(!Mic.ok) toast('Sin micrófono: toca ✔ cuando Yadiel repita'); }
           ms.textContent=Mic.ok?'escuchando':'sin micro'; r=await listen(ok,Infinity);
