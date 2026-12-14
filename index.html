@@ -940,8 +940,13 @@ function speechMatches(target,alts){
       const w=phon(raw);
       if(w===tg) return true;
       if(vow){ if(raw.length<=3&&(alias[tg]||[]).includes(raw)) return true; continue; }
-      if(tg.length<=3){ if(w.length<=tg.length+2&&w.startsWith(tg)) return true; continue; }
+      if(tg.length<=3){
+        if(w.length<=tg.length+3&&w.includes(tg)) return true;                 /* "pe" -> "pes", "epe", "pepe" */
+        if(tg.length===2&&tg[1]==='e'&&w===tg[0]) return true;                 /* letra: "be" se acepta si dice "b" (y "ve"/"v") */
+        continue;
+      }
       const lim=tg.length>=6?2:1;
+      if(w.length<=tg.length+2&&w.includes(tg)) return true;                   /* "perro" -> "perros" */
       if(w[0]===tg[0]&&lev(w,tg)<=lim) return true;
     }
   }
@@ -951,12 +956,13 @@ function speechMatches(target,alts){
 const sy=s=>s.split('-');
 const ABC_SYL=[['A'],['BE'],['CE'],['DE'],['E'],['E','FE'],['GE'],['HA','CHE'],['I'],['JO','TA'],['KA'],['E','LE'],['E','ME'],['E','NE'],['O'],['PE'],['CU'],['E','RRE'],['E','SE'],['TE'],['U'],['U','VE'],['DO','BLE','U','VE'],['E','QUIS'],['I','GRIE','GA'],['ZE','TA']];
 const W5=(list)=>list.map(x=>({kind:'palabra',emo:x[0],say:x[1],syl:sy(x[2])}));
-const RNOUN={vocales:'las vocales',abc:'las letras',animales:'los animales',colores:'los colores',familia:'la familia'};
+const RNOUN={contar:'los números',vocales:'las vocales',abc:'las letras',animales:'los animales',colores:'los colores',familia:'la familia'};
 const RCATS={
   vocales:{t:'AEI',say:'Vocales',items:'AEIOU'.split('').map(L=>({kind:'vocal',letter:L,say:L.toLowerCase(),syl:[L]}))},
   abc:{t:'ABC',say:'Abecedario',items:LETS.split('').map((L,i)=>({kind:'letra',letter:L,say:SP[i],syl:ABC_SYL[i]}))},
   animales:{t:'🐶',say:'Animales',items:W5([['🐶','perro','PE-RRO'],['🐱','gato','GA-TO'],['🐮','vaca','VA-CA'],['🐷','cerdito','CER-DI-TO'],['🐸','rana','RA-NA'],['🐘','elefante','E-LE-FAN-TE'],['🦁','león','LE-ÓN'],['🐢','tortuga','TOR-TU-GA'],['🐟','pez','PEZ'],['🦋','mariposa','MA-RI-PO-SA'],['🐥','pollito','PO-LLI-TO'],['🐰','conejo','CO-NE-JO'],['🐻','oso','O-SO'],['🐴','caballo','CA-BA-LLO'],['🐝','abeja','A-BE-JA'],['🦒','jirafa','JI-RA-FA'],['🐒','mono','MO-NO'],['🐳','ballena','BA-LLE-NA'],['🐬','delfín','DEL-FÍN'],['🦆','pato','PA-TO']])},
   colores:{t:'🎨',say:'Colores',items:[['rojo','RO-JO'],['amarillo','A-MA-RI-LLO'],['azul','A-ZUL'],['verde','VER-DE'],['naranja','NA-RAN-JA'],['morado','MO-RA-DO'],['rosa','RO-SA'],['café','CA-FÉ'],['blanco','BLAN-CO'],['negro','NE-GRO'],['gris','GRIS']].map(x=>({kind:'palabra',hex:COLOR_BY[x[0]].hex,say:x[0],syl:sy(x[1])}))},
+  contar:{t:'123',say:'Contar',items:[[1,'uno','U-NO'],[2,'dos','DOS'],[3,'tres','TRES'],[4,'cuatro','CUA-TRO'],[5,'cinco','CIN-CO']].map(x=>({kind:'palabra',num:x[0],say:x[1],syl:sy(x[2])}))},
   familia:{t:'👪',say:'Familia',items:W5([['👩','mamá','MA-MÁ'],['👨','papá','PA-PÁ'],['👧','hermana','HER-MA-NA'],['👦','hermano','HER-MA-NO'],['👵','abuela','A-BUE-LA'],['👴','abuelo','A-BUE-LO'],['👩‍🦰','tía','TÍ-A'],['👨‍🦱','tío','TÍ-O'],['👶','bebé','BE-BÉ'],['🧒','primo','PRI-MO'],['🌟','Yadiel','YA-DIEL']])}
 };
 const OKS=['¡Muy bien!','¡Eso!','¡Bravo!','¡Así se dice!'];
@@ -972,7 +978,7 @@ function Repite(stage,token){
   const pic=$('.rpic',root), wordEl=$('.rword',root), sylsEl=$('.syls',root), mi=$('.mi',root), ms=$('.ms',root), okb=$('.okbtn',root);
   let cat='vocales', wi=0, runId=0, micTried=false, manual=false, words=0, intro=true, first=true;
   const tabs=setTabs(Object.entries(RCATS).map(([k,v])=>({k,t:v.t,title:v.say})),k=>{ sfx.pop(); cat=k; tabs.select(k); wi=0; intro=true; run(); },'ico');
-  tabsEl.classList.add('five'); $$('.tab',tabsEl).forEach((t,i)=>{ if(i<2) t.classList.add('sm'); else t.style.cssText='font-size:19px;padding:3px 8px'; });
+  tabsEl.classList.add('five'); $$('.tab',tabsEl).forEach((t,i)=>{ if(i<2) t.classList.add('sm'); else t.style.cssText='font-size:17px;padding:3px 7px'; });
   tabs.select(cat);
 
   const setLevel=r=>mi.style.setProperty('--lv',Math.min(1,r*9));
@@ -1025,7 +1031,7 @@ function Repite(stage,token){
   }
   /* di algo y espera a que Yadiel lo repita (sin repetir la instrucción) */
   async function askRepeat(say,target,ok){
-    manual=false; await speak(say,E.slow); if(!ok()) return false; await sleep(350); if(!ok()) return false;
+    manual=false; await speak(say,E.slow); if(!ok()) return false; await sleep(120); if(!ok()) return false;
     const gt=setTimeout(()=>okb.classList.add('glow'),30000);
     try{
       while(true){
@@ -1044,7 +1050,7 @@ function Repite(stage,token){
   const marks=(cls)=>$$('.syl',sylsEl).forEach(t=>{ t.classList.remove('cur','ok'); if(cls) t.classList.add(cls); });
   function render(it){
     const r=stage.getBoundingClientRect(), W=r.width-20;
-    pic.innerHTML=it.emo?`<div class="big">${it.emo}</div>`:it.letter?`<div class="letr">${it.letter}${it.letter.toLowerCase()}</div>`:`<div class="sw2" style="background:${it.hex}"></div>`;
+    pic.innerHTML=it.num?`<div class="letr">${it.num}</div><div style="font-size:clamp(26px,7vh,52px);line-height:1">${'⭐'.repeat(it.num)}</div>`:it.emo?`<div class="big">${it.emo}</div>`:it.letter?`<div class="letr">${it.letter}${it.letter.toLowerCase()}</div>`:`<div class="sw2" style="background:${it.hex}"></div>`;
     wordEl.textContent=it.kind==='palabra'?it.say:`${RCATS[cat].say}: ${it.say}`;
     const n=it.syl.length, rowsN=n>3?2:1, per=Math.ceil(n/rowsN), groups=[];
     for(let i=0;i<n;i+=per) groups.push(it.syl.slice(i,i+per));
