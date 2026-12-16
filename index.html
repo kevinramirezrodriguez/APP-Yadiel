@@ -396,7 +396,7 @@ function ttsOne(text,opts,id){
       u.rate=opts.rate; u.pitch=opts.pitch; u.volume=1;
       let done=false; const fin=()=>{ if(!done){done=true;res();} };
       u.onend=fin; u.onerror=fin;
-      setTimeout(fin,9000);
+      setTimeout(fin,4000+text.length*130);
       try{ speechSynthesis.speak(u); }catch(e){ fin(); }
     },40);
   });
@@ -406,11 +406,15 @@ function speak(text,opts){
   opts=opts||E.kind; const id=++speakSeq; stopAudio();
   return (async()=>{
     if(muted){ await sleep(400); return; }
-    for(const sn of splitS(text)){
+    const sn=splitS(text); const SYLRE=/^[a-záéíóúñ]+(, [a-záéíóúñ]+)*\.?$/;
+    for(let i=0;i<sn.length;i++){
       if(id!==speakSeq) return;
-      const url=CLIPS[sn];
+      const url=CLIPS[sn[i]];
       if(url&&await playClip(url,id)) continue;
-      await ttsOne(sn,opts,id);
+      /* une las frases consecutivas sin audio grabado en una sola locución: menos arranques de voz = empieza antes */
+      let t=sn[i];
+      if(!SYLRE.test(t)) while(i+1<sn.length&&!CLIPS[sn[i+1]]&&!SYLRE.test(sn[i+1])){ t+=' '+sn[++i]; }
+      await ttsOne(t,opts,id);
     }
   })();
 }
@@ -671,7 +675,7 @@ const SHAPES=[
 const em=(e,n,u,g)=>({e,n,u,g});
 const PCATS={
  figuras:{ico:'🔷',say:'Figuras',items:SHAPES},
- animales:{ico:'🐶',say:'Animales',items:[em('🐶','perro','Un','m'),em('🐱','gato','Un','m'),em('🐮','vaca','Una','f'),em('🐷','cerdito','Un','m'),em('🐸','rana','Una','f'),em('🐘','elefante','Un','m'),em('🦁','león','Un','m'),em('🐢','tortuga','Una','f'),em('🐟','pez','Un','m'),em('🦋','mariposa','Una','f'),em('🐥','pollito','Un','m'),em('🐰','conejo','Un','m'),em('🐻','oso','Un','m'),em('🐴','caballo','Un','m')]},
+ animales:{ico:'🐶',say:'Animales',items:[em('🦉','búho','Un','m'),em('🫏','burro','Un','m'),em('🐴','caballo','Un','m'),em('🐷','cerdo','Un','m'),em('🦖','dinosaurio','Un','m'),em('🐘','elefante','Un','m'),em('🐓','gallo','Un','m'),em('🐱','gato','Un','m'),em('🦁','león','Un','m'),em('🐺','lobo','Un','m'),em('🐵','mono','Un','m'),em('🐻','oso','Un','m'),em('🐑','oveja','Una','f'),em('🐦','pájaro','Un','m'),em('🦆','pato','Un','m'),em('🐶','perro','Un','m'),em('🐥','pollo','Un','m'),em('🐸','rana','Una','f'),em('🐍','serpiente','Una','f'),em('🐮','vaca','Una','f')]},
  frutas:{ico:'🍎',say:'Frutas y verduras',items:[em('🍎','manzana','Una','f'),em('🍌','plátano','Un','m'),em('🍓','fresa','Una','f'),em('🍊','naranja','Una','f'),em('🍉','sandía','Una','f'),em('🍍','piña','Una','f'),em('🍐','pera','Una','f'),em('🥕','zanahoria','Una','f'),em('🍅','tomate','Un','m'),em('🌽','elote','Un','m'),em('🥦','brócoli','Un','m'),em('🍋','limón','Un','m'),em('🍑','durazno','Un','m'),em('🥑','aguacate','Un','m'),em('🍆','berenjena','Una','f')]},
  objetos:{ico:'🧸',say:'Objetos',items:[em('⚽','balón','Un','m'),em('🚗','carro','Un','m'),em('🏠','casa','Una','f'),em('✈️','avión','Un','m'),em('🎈','globo','Un','m'),em('🎸','guitarra','Una','f'),em('👟','zapato','Un','m'),em('🧸','oso de peluche','Un','m'),em('☂️','paraguas','Un','m'),em('⏰','reloj','Un','m'),em('🚲','bicicleta','Una','f'),em('🔔','campana','Una','f'),em('🚀','cohete','Un','m'),em('🎁','regalo','Un','m'),em('👑','corona','Una','f'),em('🎺','trompeta','Una','f')]}
 };
@@ -904,7 +908,7 @@ function Colors(stage,token){
     const all=shuffle([...targets,...dis]); cells=all.length;
     grid.innerHTML=''; prog.innerHTML=targets.map(()=>'<i></i>').join(''); let found=0;
     const bar=$$('i',prog);
-    const instr=()=>speak(first?`¡Vamos, Yadiel! ¡Busca todo lo ${col.m}! Toca los objetos de ese color.`:`Ahora color ${col.m}.`);
+    const instr=()=>speak(first?`¡Vamos, Yadiel! ¡Busca todo lo ${col.m}!`:`Ahora color ${col.m}.`);
     all.forEach(ob=>{
       const b=el('button','obj'); b.textContent=ob.e; b.setAttribute('aria-label',ob.n); if(ob.gray) b.style.filter='grayscale(1) brightness(1.08) contrast(.95)';
       b.addEventListener('pointerdown',e=>{
@@ -999,7 +1003,7 @@ const RNOUN={contar:'los números',vocales:'las vocales',abc:'las letras',animal
 const RCATS={
   vocales:{t:'AEI',say:'Vocales',items:'AEIOU'.split('').map(L=>({kind:'vocal',letter:L,say:L.toLowerCase(),syl:[L]}))},
   abc:{t:'ABC',say:'Abecedario',items:LETS.split('').map((L,i)=>({kind:'letra',letter:L,say:SP[i],syl:ABC_SYL[i]}))},
-  animales:{t:'🐶',say:'Animales',items:W5([['🐶','perro','PE-RRO'],['🐱','gato','GA-TO'],['🐮','vaca','VA-CA'],['🐷','cerdito','CER-DI-TO'],['🐸','rana','RA-NA'],['🐘','elefante','E-LE-FAN-TE'],['🦁','león','LE-ÓN'],['🐢','tortuga','TOR-TU-GA'],['🐟','pez','PEZ'],['🦋','mariposa','MA-RI-PO-SA'],['🐥','pollito','PO-LLI-TO'],['🐰','conejo','CO-NE-JO'],['🐻','oso','O-SO'],['🐴','caballo','CA-BA-LLO'],['🐝','abeja','A-BE-JA'],['🦒','jirafa','JI-RA-FA'],['🐒','mono','MO-NO'],['🐳','ballena','BA-LLE-NA'],['🐬','delfín','DEL-FÍN'],['🦆','pato','PA-TO']])},
+  animales:{t:'🐶',say:'Animales',items:W5([['🦉','búho','BÚ-HO'],['🫏','burro','BU-RRO'],['🐴','caballo','CA-BA-LLO'],['🐷','cerdo','CER-DO'],['🦖','dinosaurio','DI-NO-SAU-RIO'],['🐘','elefante','E-LE-FAN-TE'],['🐓','gallo','GA-LLO'],['🐱','gato','GA-TO'],['🦁','león','LE-ÓN'],['🐺','lobo','LO-BO'],['🐵','mono','MO-NO'],['🐻','oso','O-SO'],['🐑','oveja','O-VE-JA'],['🐦','pájaro','PÁ-JA-RO'],['🦆','pato','PA-TO'],['🐶','perro','PE-RRO'],['🐥','pollo','PO-LLO'],['🐸','rana','RA-NA'],['🐍','serpiente','SER-PIEN-TE'],['🐮','vaca','VA-CA']])},
   colores:{t:'🎨',say:'Colores',items:[['rojo','RO-JO'],['amarillo','A-MA-RI-LLO'],['azul','A-ZUL'],['verde','VER-DE'],['naranja','NA-RAN-JA'],['morado','MO-RA-DO'],['rosa','RO-SA'],['café','CA-FÉ'],['blanco','BLAN-CO'],['negro','NE-GRO'],['gris','GRIS']].map(x=>({kind:'palabra',hex:COLOR_BY[x[0]].hex,say:x[0],syl:sy(x[1])}))},
   contar:{t:'123',say:'Contar',items:[[1,'uno','U-NO'],[2,'dos','DOS'],[3,'tres','TRES'],[4,'cuatro','CUA-TRO'],[5,'cinco','CIN-CO']].map(x=>({kind:'palabra',num:x[0],say:x[1],syl:sy(x[2])}))},
   familia:{t:'👪',say:'Familia',items:W5([['👩','mamá','MA-MÁ'],['👨','papá','PA-PÁ'],['👧','hermana','HER-MA-NA'],['👦','hermano','HER-MA-NO'],['👵','abuela','A-BUE-LA'],['👴','abuelo','A-BUE-LO'],['👩‍🦰','tía','TÍ-A'],['👨‍🦱','tío','TÍ-O'],['👶','bebé','BE-BÉ'],['🧒','primo','PRI-MO'],['🌟','Yadiel','YA-DIEL']])}
@@ -1193,7 +1197,7 @@ function Fruit(stage,token){
     const best=Math.max(0,...hist().filter(h=>h.t==='fruta').map(h=>h.c));
     showOv(`<h2>🍎 Salva la Fruta</h2><p>Toca la fruta antes de que caiga a la canasta. 5 oleadas de 1 minuto, cada vez más rápidas.</p>${best?`<p>🏆 Mejor: <b>${best}</b> frutas</p>`:''}<button class="bigbtn" id="go">▶ Empezar</button>`);
     $('#go',ov).addEventListener('click',()=>{ sfx.pop(); caught=[0,0,0,0,0]; total=[0,0,0,0,0]; startWave(0); });
-    speak('¡Vamos, Yadiel! Vamos a salvar la fruta. Toca la fruta antes de que caiga.');
+    speak('¡Vamos, Yadiel! Toca la fruta antes de que caiga.');
   }
   function startWave(n){
     if(!ok()) return; w=n; simT=0; acc=WAVES[n].iv-.4; fruits=[]; state='play'; ov.classList.add('hidden'); setHud();
@@ -1544,6 +1548,8 @@ function Cags(stage,token){
 /* ============ MODO 8: ¿CÓMO HACE EL ANIMAL? ============ */
 /* Animales = SOLO los que tienen mp3 en la carpeta audio/ del repositorio (audio/<id>.mp3) */
 const ANIM=[
+ {id:'buho',e:'🦉',n:'búho',a:'El',snd:'Uuu, uuu'},
+ {id:'burro',e:'🫏',n:'burro',a:'El',snd:'Iaa, iaa'},
  {id:'caballo',e:'🐴',n:'caballo',a:'El',snd:'Iijijiji'},
  {id:'cerdo',e:'🐷',n:'cerdo',a:'El',snd:'Oinc, oinc'},
  {id:'dinosaurio',e:'🦖',n:'dinosaurio',a:'El',snd:'Roaaar'},
@@ -1551,14 +1557,21 @@ const ANIM=[
  {id:'gallo',e:'🐓',n:'gallo',a:'El',snd:'Kikirikí'},
  {id:'gato',e:'🐱',n:'gato',a:'El',snd:'Miau'},
  {id:'leon',e:'🦁',n:'león',a:'El',snd:'Grrr'},
+ {id:'lobo',e:'🐺',n:'lobo',a:'El',snd:'Auuuu'},
  {id:'mono',e:'🐵',n:'mono',a:'El',snd:'Uu, uu, aa, aa'},
+ {id:'oso',e:'🐻',n:'oso',a:'El',snd:'Grrr'},
  {id:'oveja',e:'🐑',n:'oveja',a:'La',snd:'Beee'},
  {id:'pajaro',e:'🐦',n:'pájaro',a:'El',snd:'Pío, pío'},
  {id:'pato',e:'🦆',n:'pato',a:'El',snd:'Cuac, cuac'},
  {id:'perro',e:'🐶',n:'perro',a:'El',snd:'Guau, guau'},
  {id:'pollo',e:'🐥',n:'pollo',a:'El',snd:'Pío, pío'},
- {id:'rana',e:'🐸',n:'rana',a:'La',snd:'Croac, croac'}
+ {id:'rana',e:'🐸',n:'rana',a:'La',snd:'Croac, croac'},
+ {id:'serpiente',e:'🐍',n:'serpiente',a:'La',snd:'Ssss'},
+ {id:'vaca',e:'🐮',n:'vaca',a:'La',snd:'Muuu'}
 ];
+/* el burro usa un emoji nuevo: si el teléfono no lo dibuja, se omite en los modos con emojis */
+function emojiOK(e){ try{ const c=document.createElement('canvas'); c.width=c.height=32; const x=c.getContext('2d'); x.font='24px serif'; const w=x.measureText(e).width, t=x.measureText('\uFFFF').width; x.fillText(e,0,24); const d1=x.getImageData(0,0,32,32).data; let n=0; for(let i=3;i<d1.length;i+=4) if(d1[i]) n++; return n>20&&Math.abs(w-t)>1; }catch(_){ return true; } }
+const ANIM_ES=ANIM.filter(a=>emojiOK(a.e));
 async function animalSound(id){
   const sid=++speakSeq; stopAudio();
   if(muted){ await sleep(500); return; }
@@ -1578,11 +1591,11 @@ function Animal(stage,token){
   function resetIdle(){ clearTimeout(idleT); } /* si no contesta, solo espera */
   async function round(){
     const id=++runId, g=()=>ok()&&runId===id; locked=false; tried=false;
-    let t; do{ t=pick(ANIM); }while(t.id===lastId); lastId=t.id; target=t;
-    const opts=shuffle([t,...shuffle(ANIM.filter(a=>a.id!==t.id)).slice(0,2)]);
+    let t; do{ t=pick(ANIM_ES); }while(t.id===lastId); lastId=t.id; target=t;
+    const opts=shuffle([t,...shuffle(ANIM_ES.filter(a=>a.id!==t.id)).slice(0,2)]);
     list.innerHTML=''; const fs=emojiSize();
     opts.forEach(a=>{ const b=el('button','acard'); b.style.fontSize=fs+'px'; b.textContent=a.e; b.setAttribute('aria-label',a.n); b.addEventListener('pointerdown',e=>{ e.preventDefault(); choose(a,b); }); list.appendChild(b); });
-    if(first){ first=false; await speak('¡Vamos, Yadiel! Escucha el sonido del animal. Toca el animal que lo hace.'); } else await speak('Escucha el sonido.');
+    if(first){ first=false; await speak('¡Vamos, Yadiel! Escucha el sonido. Toca el animal.'); } else await speak('Escucha el sonido.');
     if(!g()) return; await sleep(300); if(!g()) return;
     await playTarget(); if(!g()) return; resetIdle();
   }
@@ -1620,7 +1633,7 @@ function allPhrases(){
   for(let n=1;n<=5;n++){ add(cap(NUMW[n])+'.'); add(`¡${SETS[n].p}!`); add(`Ese es el ${NUMW[n]}.`); add(`Busca el ${NUMW[n]}.`); add(`Ese no es el ${NUMW[n]}.`); }
   ['¡Vamos a contar, Yadiel! Toca cada uno.','¡Vamos a contar!','Toca para contar.','Pon los números en orden. ¡Empieza con el uno!'].forEach(add);
   COLORS.forEach(c=>{ add(`¡Busca todo lo ${c.m}!`); add(`Encontraste todo lo ${c.m}.`); add(`Busca lo ${c.m}.`); add(`¿Dónde está lo ${c.m}?`); });
-  add('Toca los objetos de ese color.');
+  
   Object.entries(OBJ).forEach(([cid,arr])=>arr.forEach(([e,n,g])=>{ const art=g==='f'?'La':'El', adj=COLOR_BY[cid][g]; add(`¡${art} ${n} ${adj}!`); add(`${art} ${n} es ${adj}.`); }));
   Object.values(RCATS).forEach(c=>add(c.say+'.'));
   Object.values(RNOUN).forEach(n=>add(`Repite conmigo ${n}.`));
@@ -1634,7 +1647,7 @@ function allPhrases(){
   COLORS.forEach(c=>{ add(`${cap(c.f)}.`); add(`¡${cap(c.m)}!`); add(`Esa bolita es ${c.f}.`); add(`Busca el bote ${c.m}.`); add(`¿A qué bote va la bolita ${c.f}?`); });
   ['¡Vamos, Yadiel! Mueve el carro con tu dedito. ¡Esquiva todo!','¡Buen intento, Yadiel!','¡Muy bien!'].forEach(add);
   COLORS.forEach(c=>add(`Ahora color ${c.m}.`));
-  ['¡Vamos, Yadiel!','Escucha el sonido del animal.','Toca el animal que lo hace.','Escucha el sonido.','Escucha otra vez.'].forEach(add);
+  ['¡Vamos, Yadiel!','Toca el animal.','Escucha el sonido.','Escucha otra vez.'].forEach(add);
   ANIM.forEach(a=>{ add(`¡${a.a} ${a.n}!`); add(`Así no hace ${a.a.toLowerCase()} ${a.n}.`); add(`¡${a.snd}!`); });
   const voz=[...set].sort().map(k=>({key:k,say:fixTTS(k),kind:'voz'}));
   return voz;
@@ -1672,8 +1685,7 @@ function Quiz(stage,token,cfg){
     big.innerHTML=cur.big||''; big.style.display=cur.big?'flex':'none';
     opts.className='qopts '+(cur.layout||'row')+' n'+cur.opts.length; opts.innerHTML='';
     cur.opts.forEach(o=>{ const b=el('button','acard'); b.innerHTML=o.h; b.addEventListener('pointerdown',e=>{ e.preventDefault(); choose(o,b); }); opts.appendChild(b); });
-    if(first){ first=false; await speak('¡Vamos, Yadiel!'); if(!g()) return; }
-    await speak(cur.say);
+    await speak((first?'¡Vamos, Yadiel! ':'')+cur.say); first=false;
   }
   async function choose(o,b){
     if(locked) return; const id=runId;
@@ -1693,7 +1705,7 @@ function Quiz(stage,token,cfg){
   round();
   return { stop(){ runId++; if(rounds>0) addHist({t:'q:'+cfg.id,ok:firstOK,rounds}); }, resize(){} };
 }
-const ANI=[['🐶','perro','El'],['🐱','gato','El'],['🐴','caballo','El'],['🐷','cerdo','El'],['🐑','oveja','La'],['🦁','león','El'],['🐸','rana','La'],['🐘','elefante','El'],['🦆','pato','El'],['🐔','pollo','El'],['🐵','mono','El'],['🐦','pájaro','El']];
+const ANI=ANIM_ES.map(a=>[a.e,a.n,a.a]);
 regP(ANI.map(a=>`¡${a[2]} ${a[1]}!`));
 const opt=(h,ok,good)=>({h,ok,good});
 
@@ -1760,8 +1772,7 @@ function Cuerpo(stage,token){
     const id=++runId, g=()=>ok()&&runId===id; locked=false; tried=false;
     do{ target=pick(PARTS); }while(target===last); last=target;
     const q=`Toca ${target[1]} ${target[2]}.`; askEl.textContent=q;
-    if(first){ first=false; await speak('¡Vamos, Yadiel!'); if(!g()) return; }
-    await speak(q);
+    await speak((first?'¡Vamos, Yadiel! ':'')+q); first=false;
   }
   svg.addEventListener('pointerdown',async e=>{
     e.preventDefault(); if(locked||!target) return; const p=e.target.getAttribute&&e.target.getAttribute('data-p'); if(!p) return;
@@ -1867,8 +1878,7 @@ function Rutina(stage,token){
         else { tried=true; wrongFx(b); await sleep(450); if(!g()) return; speak('Esa no. Busca otra.',E.cheer); } });
       grid.appendChild(b); });
     askEl.textContent=say();
-    if(first){ first=false; await speak('¡Vamos, Yadiel!'); if(!g()) return; }
-    await speak(`Vamos a ordenar ${R[0]}.`); if(!g()) return; await speak(say());
+    await speak((first?'¡Vamos, Yadiel! ':'')+`Vamos a ordenar ${R[0]}. `+say()); first=false;
   }
   round();
   return { stop(){ runId++; if(rounds>0) addHist({t:'q:rutina',ok:rounds,rounds}); }, resize(){} };
@@ -1891,6 +1901,123 @@ function Musica(stage,token){
 }
 
 /* ---------- registro de modos y tarjetas del menú ---------- */
+/* ---------- 13) Penales ---------- */
+regP('¡Vamos, Yadiel! Patea el balón a la portería.','¡Gooool!','¡Casi! Otra vez.','¡Uy, la atajó! Otra vez.','¡Buen intento, Yadiel!');
+function Penales(stage,token){
+  const root=el('div','mode col'); root.style.padding='0'; root.innerHTML='<canvas style="width:100%;height:100%;display:block;touch-action:none"></canvas>';
+  stage.appendChild(root); const cv=$('canvas',root), cx=cv.getContext('2d');
+  let W=0,H=0,dpr=1,gx,gy,gw,gh,bx,by,br,raf=0;
+  let st='ready', goals=0, rounds=0, first=true, hint=true;
+  let ball={x:0,y:0,s:1,rot:0}, keeper={x:0,dive:0,ang:0}, flight=null, msg=null, t0=performance.now(), keeperPhase=Math.random()*6;
+  const ok=()=>token===alive;
+  function size(){
+    const r=stage.getBoundingClientRect(); dpr=Math.min(2,devicePixelRatio||1); W=Math.max(200,r.width); H=Math.max(200,r.height);
+    cv.width=W*dpr; cv.height=H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+    gw=Math.min(W*.82,H*1.05,520); gh=gw*.4; gx=(W-gw)/2; gy=Math.max(H*.1,28);
+    br=Math.max(24,Math.min(W,H)*.085); bx=W/2; by=Math.min(H-br*1.6,gy+gh+(H-gy-gh)*.72);
+    if(st==='ready'){ ball.x=bx; ball.y=by; ball.s=1; }
+  }
+  function drawField(){
+    const hy=gy+gh*.92;
+    let g=cx.createLinearGradient(0,0,0,hy); g.addColorStop(0,'#7dd3fc'); g.addColorStop(1,'#e0f2fe'); cx.fillStyle=g; cx.fillRect(0,0,W,hy);
+    for(let i=0;i<4;i++){ const x=(i*.27+.1)*W; cx.fillStyle='#ffffffaa'; cx.beginPath(); cx.ellipse(x,hy*.3+(i%2)*20,34,12,0,0,7); cx.ellipse(x+22,hy*.3-6+(i%2)*20,24,12,0,0,7); cx.fill(); }
+    const n=9; for(let i=0;i<n;i++){ const y0=hy+(H-hy)*i/n, y1=hy+(H-hy)*(i+1)/n; cx.fillStyle=i%2?'#22c55e':'#16a34a'; cx.fillRect(0,y0,W,y1-y0+1); }
+    cx.strokeStyle='#ffffffcc'; cx.lineWidth=4; cx.strokeRect(gx-gw*.25,hy,gw*1.5,gh*1.1); /* área */
+    cx.beginPath(); cx.arc(bx,by+br*.9,5,0,7); cx.fillStyle='#fff'; cx.fill();
+  }
+  function drawGoal(){
+    cx.fillStyle='#0b3d1a55'; cx.fillRect(gx,gy,gw,gh);
+    cx.strokeStyle='#ffffff88'; cx.lineWidth=1;
+    for(let i=1;i<14;i++){ cx.beginPath(); cx.moveTo(gx+gw*i/14,gy); cx.lineTo(gx+gw*i/14,gy+gh); cx.stroke(); }
+    for(let i=1;i<6;i++){ cx.beginPath(); cx.moveTo(gx,gy+gh*i/6); cx.lineTo(gx+gw,gy+gh*i/6); cx.stroke(); }
+  }
+  function drawGoalFrame(){
+    cx.strokeStyle='#fff'; cx.lineWidth=Math.max(6,gw*.016); cx.lineCap='round'; cx.lineJoin='round';
+    cx.beginPath(); cx.moveTo(gx,gy+gh); cx.lineTo(gx,gy); cx.lineTo(gx+gw,gy); cx.lineTo(gx+gw,gy+gh); cx.stroke();
+  }
+  function drawKeeper(){
+    const kh=gh*.78, kw=gw*.09, gnd=gy+gh, kx=keeper.x, a=keeper.ang;
+    cx.save(); cx.translate(kx,gnd-kh*.5); cx.rotate(a);
+    cx.fillStyle='#1e293b'; cx.fillRect(-kw*.45,kh*.05,kw*.4,kh*.45); cx.fillRect(kw*.05,kh*.05,kw*.4,kh*.45); /* piernas */
+    cx.fillStyle='#f97316'; cx.fillRect(-kw*.6,-kh*.28,kw*1.2,kh*.42); /* camiseta */
+    const up=keeper.dive>0?1:0; cx.strokeStyle='#f97316'; cx.lineWidth=kw*.28; cx.lineCap='round';
+    cx.beginPath(); cx.moveTo(-kw*.55,-kh*.2); cx.lineTo(-kw*(.95+up*.4),-kh*(.05+up*.5)); cx.moveTo(kw*.55,-kh*.2); cx.lineTo(kw*(.95+up*.4),-kh*(.05+up*.5)); cx.stroke();
+    cx.fillStyle='#facc15'; [-1,1].forEach(s=>{ cx.beginPath(); cx.arc(s*kw*(.95+up*.4),-kh*(.05+up*.5),kw*.28,0,7); cx.fill(); }); /* guantes */
+    cx.fillStyle='#fcd9b6'; cx.beginPath(); cx.arc(0,-kh*.42,kw*.42,0,7); cx.fill();
+    cx.fillStyle='#000'; cx.beginPath(); cx.arc(-kw*.15,-kh*.43,2.2,0,7); cx.arc(kw*.15,-kh*.43,2.2,0,7); cx.fill();
+    cx.restore();
+  }
+  function drawBall(){
+    const r=br*ball.s; cx.save(); cx.translate(ball.x,ball.y);
+    cx.fillStyle='#0003'; cx.beginPath(); cx.ellipse(0,r*.95,r*.9,r*.28,0,0,7); cx.fill();
+    cx.rotate(ball.rot); cx.font=`${r*2}px serif`; cx.textAlign='center'; cx.textBaseline='middle'; cx.fillStyle='#000'; cx.fillText('⚽',0,r*.08); cx.restore();
+  }
+  function frame(now){
+    if(!ok()) return; raf=requestAnimationFrame(frame);
+    const t=(now-t0)/1000; cx.clearRect(0,0,W,H);
+    if(st==='ready'){ keeper.x=gx+gw/2+Math.sin(t*1.1+keeperPhase)*gw*.2; keeper.ang=0; keeper.dive=0; }
+    drawField(); drawGoal(); drawKeeper(); drawGoalFrame();
+    if(flight){
+      const k=Math.min(1,(now-flight.t)/flight.d), e=1-(1-k)*(1-k);
+      ball.x=flight.x0+(flight.x1-flight.x0)*e; ball.y=flight.y0+(flight.y1-flight.y0)*e-Math.sin(k*Math.PI)*H*.05; ball.s=1-(1-flight.s1)*e; ball.rot+=.35;
+      if(flight.dive){ const dk=Math.min(1,Math.max(0,(now-flight.t-flight.dive.at)/flight.dive.d)); keeper.x=flight.dive.x0+(flight.dive.x1-flight.dive.x0)*dk; keeper.ang=flight.dive.dir*dk*1.05; keeper.dive=dk>0?1:0; }
+      if(k>=1){ const f=flight; flight=null; landed(f); }
+    }
+    drawBall();
+    if(st==='ready'&&hint){ const p=(Math.sin(t*4)+1)/2; cx.font=`${br*1.4}px serif`; cx.textAlign='center'; cx.fillText('👆',bx+br*.7,by-br*1.2-p*br*1.1); }
+    if(msg){ cx.save(); cx.font=`900 ${Math.min(W*.16,90)}px system-ui,sans-serif`; cx.textAlign='center'; cx.lineWidth=10; cx.strokeStyle='#fff'; cx.fillStyle=msg.c; const y=gy+gh+(H-gy-gh)*.18; cx.strokeText(msg.t,W/2,y); cx.fillText(msg.t,W/2,y); cx.restore(); }
+    cx.save(); cx.font='800 20px system-ui,sans-serif'; cx.fillStyle='#fff'; cx.strokeStyle='#0008'; cx.lineWidth=4; cx.textAlign='left'; const hud=`⚽ ${goals}`; cx.strokeText(hud,12,28); cx.fillText(hud,12,28); cx.restore();
+  }
+  async function goalSound(){
+    if(muted){ await sleep(2500); return; }
+    const a=actx(); const buf=await getBuf('audio/haland.mp3').catch(()=>null);
+    if(!a||!buf){ sfx.win(); speak('¡Gooool!',E.cheer); await sleep(2500); return; }
+    const src=a.createBufferSource(), g=a.createGain(), t=a.currentTime; src.buffer=buf; src.connect(g); g.connect(a.destination);
+    g.gain.setValueAtTime(1,t); g.gain.setValueAtTime(1,t+2.15); g.gain.linearRampToValueAtTime(0,t+2.5);
+    stopAudio(); curSrc=src; src.start(t,0,2.5); await sleep(2550);
+  }
+  function kick(tx,ty){
+    if(st!=='ready'||!ok()) return; st='shot'; hint=false; rounds++; sfx.pop();
+    const jx=(Math.random()-.5)*gw*.12, jy=(Math.random()-.5)*gh*.2; tx+=jx; ty+=jy;
+    const inX=tx>gx+gw*.03&&tx<gx+gw*.97, inY=ty>gy+gh*.03&&ty<gy+gh*.97;
+    ty=Math.max(gy-gh*.5,Math.min(gy+gh*1.05,ty));
+    let saved=false, dive=null;
+    const zoneOf=x=>x<gx+gw*.38?0:(x>gx+gw*.62?2:1), zx=i=>gx+gw*(.2+.3*i);
+    let kz; if(Math.random()<.35) kz=zoneOf(tx); else kz=Math.floor(Math.random()*3); /* portero fácil: solo adivina ~la mitad de las veces */
+    const kx1=zx(kz), reach=gw*.15;
+    if(inX&&inY&&Math.abs(kx1-tx)<reach&&ty>gy+gh*.22) saved=true;
+    dive={x0:keeper.x,x1:kx1,at:120,d:420,dir:kz===0?-1:(kz===2?1:0)};
+    flight={x0:bx,y0:by,x1:tx,y1:ty,s1:.5,t:performance.now(),d:650,dive,inX,inY,saved};
+  }
+  async function landed(f){
+    const id=token;
+    if(f.inX&&f.inY&&!f.saved){
+      goals++; msg={t:'¡GOL!',c:'#16a34a'}; confetti(); addStar(); sfx.win(); addHist({t:'q:penales',ok:1,rounds:1});
+      await goalSound(); if(!ok()) return;
+    } else if(f.saved){
+      msg={t:'¡Atajó!',c:'#ea580c'}; sfx.wrong(.6); addHist({t:'q:penales',ok:0,rounds:1}); speak('¡Uy, la atajó! Otra vez.',E.cheer); await sleep(1900); if(!ok()) return;
+    } else {
+      msg={t:'¡Fuera!',c:'#dc2626'}; sfx.wrong(.6); addHist({t:'q:penales',ok:0,rounds:1}); speak('¡Casi! Otra vez.',E.cheer); await sleep(1900); if(!ok()) return;
+    }
+    reset();
+  }
+  function reset(){ msg=null; flight=null; ball.x=bx; ball.y=by; ball.s=1; keeper.ang=0; keeper.dive=0; keeperPhase=Math.random()*6; t0=performance.now(); st='ready'; }
+  let down=null;
+  cv.addEventListener('pointerdown',e=>{ e.preventDefault(); if(st!=='ready') return; const r=cv.getBoundingClientRect(); down={x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()}; });
+  cv.addEventListener('pointerup',e=>{
+    e.preventDefault(); if(!down||st!=='ready'){ down=null; return; }
+    const r=cv.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top, dx=x-down.x, dy=y-down.y, len=Math.hypot(dx,dy); down=null;
+    if(len>28&&dy<-10){ const tt=(by-(gy+gh*.5))/(-dy); const tx=bx+(down2(dx))*tt; const lf=Math.min(1.6,len/(H*.4)); kick(tx,gy+gh*(1.1-lf*.95)); }
+    else if(y<by-br*1.5){ kick(x,y); }
+    else kick(bx+(Math.random()-.5)*gw*.5,gy+gh*(.4+Math.random()*.5));
+  });
+  const down2=dx=>dx;
+  addEventListener('resize',size);
+  size(); raf=requestAnimationFrame(frame);
+  speak('¡Vamos, Yadiel! Patea el balón a la portería.');
+  return { stop(){ cancelAnimationFrame(raf); removeEventListener('resize',size); st='idle'; if(rounds>0&&goals>=0){ /* historial ya guardado por tiro */ } }, resize(){ size(); } };
+}
+
 const NEWM=[
  ['sombras','Sombritas','🔦','#475569','#94a3b8',(s,t)=>Quiz(s,t,{id:'sombras',gen:GEN_SOMBRAS}),'¿De quién es la sombra?'],
  ['tamano','Grande y Chiquito','📏','#f97316','#fdba74',(s,t)=>Quiz(s,t,{id:'tamano',gen:GEN_TAMANO}),'Grande y Chiquito'],
@@ -1903,7 +2030,8 @@ const NEWM=[
  ['globos','Globos Locos','🎈','#ef4444','#fca5a5',Globos,'Globos Locos'],
  ['rompe','Rompecabezas','🧩','#6366f1','#a5b4fc',Rompe,'Rompecabezas'],
  ['rutina','Mi Día','⏰','#f59e0b','#fcd34d',Rutina,'Mi Día'],
- ['musica','Mi Música','🎹','#d946ef','#f0abfc',Musica,'Mi Música']
+ ['musica','Mi Música','🎹','#d946ef','#f0abfc',Musica,'Mi Música'],
+ ['penales','Penales','⚽','#15803d','#4ade80',Penales,'Penales']
 ];
 regP(NEWM.map(m=>m[7]));
 (function(){ const grid=$('.menu-grid'), pts=grid.querySelector('[data-mode="puntos"]'); let n=10;
