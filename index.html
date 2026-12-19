@@ -254,6 +254,16 @@ body.flash-bad #game{animation:redflash .45s}
 .mcard span.lbl{font-size:clamp(9px,1.45vh,13px);padding:0 2px;max-width:100%;overflow-wrap:anywhere;hyphens:auto}
 .mcard .mico{letter-spacing:-.08em}
 .mcard .num{top:5px;left:6px;width:18px;height:18px;font-size:10px}
+.mmhud{text-align:center;font:800 18px system-ui,sans-serif;color:#4c1d95;padding:2px 0;flex:0 0 auto}
+.mmgrid{flex:1;width:100%;display:grid;justify-content:center;align-content:center;min-height:0;touch-action:manipulation}
+.mmc{position:relative;border:0;padding:0;border-radius:14px;background:none;perspective:600px;-webkit-tap-highlight-color:transparent}
+.mmc>span{position:absolute;inset:0;border-radius:14px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;transition:transform .35s;box-shadow:0 3px 6px #0003}
+.mmb{background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff;font-size:var(--fs);transform:rotateY(0)}
+.mmf{background:#fff;font-size:var(--fs);transform:rotateY(180deg)}
+.mmf i{font-style:normal;line-height:1}
+.mmc.open .mmb,.mmc.done .mmb{transform:rotateY(180deg)}
+.mmc.open .mmf,.mmc.done .mmf{transform:rotateY(0)}
+.mmc.done .mmf{background:#dcfce7}
 </style>
 </head>
 <body>
@@ -2018,6 +2028,102 @@ function Penales(stage,token){
   return { stop(){ cancelAnimationFrame(raf); removeEventListener('resize',size); st='idle'; if(rounds>0&&goals>=0){ /* historial ya guardado por tiro */ } }, resize(){ size(); } };
 }
 
+/* ---------- 14) Memorama de animales ---------- */
+const MM_PAIRS=[2,5,8,12,20];
+regP('¡Vamos, Yadiel! Encuentra las parejas.',NUMW.slice(1).map(n=>`Nivel ${n}.`),'¡Un par!');
+function Memorama(stage,token){
+  const root=el('div','mode col'); root.style.cssText='padding:6px;width:100%;height:100%;display:flex;flex-direction:column'; root.innerHTML='<div class="mmhud"></div><div class="mmgrid"></div>';
+  stage.appendChild(root); const hud=$('.mmhud',root), grid=$('.mmgrid',root);
+  let lvl=1, cards=[], open=[], lock=false, found=0, fails=0, total=0, first=true, runId=0, played=0;
+  const ok=()=>token===alive;
+  function layout(){
+    const r=grid.getBoundingClientRect(), n=cards.length||4; let best=0,bc=2;
+    for(let c=2;c<=8;c++){ const rows=Math.ceil(n/c), s=Math.min((r.width-6)/c,(r.height-6)/rows); if(s>best){ best=s; bc=c; } }
+    const g=6, s=Math.floor(best-g); grid.style.gridTemplateColumns=`repeat(${bc},${s}px)`; grid.style.gridAutoRows=s+'px'; grid.style.gap=g+'px';
+    grid.style.setProperty('--fs',Math.floor(s*.62)+'px');
+  }
+  function build(){
+    const id=++runId; open=[]; lock=false; found=0; fails=0;
+    const n=Math.min(MM_PAIRS[lvl-1],ANIM_ES.length); total=n;
+    const pick_=shuffle(ANIM_ES.slice()).slice(0,n);
+    cards=shuffle([...pick_,...pick_.map(a=>Object.assign({},a))]);
+    hud.innerHTML=`<b>Nivel ${lvl}</b> · 🃏 ${found}/${total}`; grid.innerHTML='';
+    cards.forEach((a,i)=>{ const c=el('button','mmc'); c.innerHTML=`<span class="mmf"><i>${a.e}</i></span><span class="mmb">❓</span>`; c.dataset.i=i; c.dataset.id=a.id; c.setAttribute('aria-label','carta');
+      c.addEventListener('pointerdown',e=>{ e.preventDefault(); flip(c,a); }); grid.appendChild(c); });
+    layout();
+  }
+  async function flip(c,a){
+    if(lock||!ok()||c.classList.contains('open')||c.classList.contains('done')) return;
+    const id=runId; c.classList.add('open'); open.push([c,a]); sfx.pop();
+    if(open.length===1){ speak(`¡${a.a} ${a.n}!`); return; }
+    lock=true; const [[c1,a1]]=open; open=[];
+    if(a1.id===a.id){
+      await sleep(250); if(!ok()||id!==runId) return;
+      c1.classList.add('done'); c.classList.add('done'); found++; hud.innerHTML=`<b>Nivel ${lvl}</b> · 🃏 ${found}/${total}`;
+      sparkle(innerWidth/2,innerHeight/2,12); sfx.chime(); animalSound(a.id);
+      if(found>=total){
+        addHist({t:'q:memorama',ok:total,rounds:total+fails}); addStar(); confetti(); sfx.win(); await sleep(1500); if(!ok()||id!==runId) return;
+        await speak(praiseEnd(),E.happy); if(!ok()||id!==runId) return;
+        lvl=Math.min(5,lvl+1); await sleep(400); if(!ok()||id!==runId) return; build(); speak(`Nivel ${NUMW[lvl]}.`); return;
+      }
+      lock=false;
+    } else {
+      fails++; speak(`¡${a.a} ${a.n}!`); await sleep(1300); if(!ok()||id!==runId) return;
+      c1.classList.remove('open'); c.classList.remove('open'); lock=false;
+    }
+  }
+  build(); speak('¡Vamos, Yadiel! Encuentra las parejas.');
+  const onR=()=>layout(); addEventListener('resize',onR);
+  return { stop(){ runId++; removeEventListener('resize',onR); }, resize(){ layout(); } };
+}
+
+/* ---------- 15) Conecta Puntos ---------- */
+const CP_COL=[['#ef4444','rojo'],['#3b82f6','azul'],['#22c55e','verde'],['#facc15','amarillo'],['#f97316','naranja'],['#a855f7','morado'],['#ec4899','rosa'],['#92400e','café']];
+regP('¡Vamos, Yadiel! Une los puntos del mismo color.',CP_COL.map(c=>`¡${cap(c[1])}!`),'Ese no es. Busca el mismo color.');
+function Conecta(stage,token){
+  const root=el('div','mode col'); root.style.padding='0'; root.innerHTML='<svg class="cpsvg" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></svg>';
+  stage.appendChild(root); const svg=$('svg',root); const NS='http://www.w3.org/2000/svg';
+  let W=0,H=0,dots=[],lines=[],drag=null,done=0,first=true,locked=false,runId=0,R=26; const ok=()=>token===alive;
+  const mk=(n,a)=>{ const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); return e; };
+  function size(){ const r=svg.getBoundingClientRect(); W=r.width; H=r.height; }
+  function build(){
+    runId++; size(); svg.innerHTML=''; dots=[]; lines=[]; done=0; locked=false; drag=null;
+    R=Math.max(22,Math.min(Math.min(W,H)*.06,34)); const m=R*1.8, minD=R*3.2, tries=2000;
+    const pts=[]; let t=0;
+    const far=(x,y,d)=>pts.every(p=>Math.hypot(p[0]-x,p[1]-y)>=d);
+    CP_COL.forEach((c,ci)=>{ const pair=[];
+      while(pair.length<2&&t<tries*20){ t++; const x=m+Math.random()*(W-2*m), y=m+Math.random()*(H-2*m);
+        if(far(x,y,minD)&&(pair.length===0||Math.hypot(pair[0][0]-x,pair[0][1]-y)>Math.min(W,H)*.3)){ pair.push([x,y]); pts.push([x,y]); } }
+      pair.forEach(p=>dots.push({x:p[0],y:p[1],ci,done:false})); });
+    const gl=mk('g',{}); svg.appendChild(gl); const gd=mk('g',{}); svg.appendChild(gd); svg._gl=gl; svg._gd=gd;
+    dots.forEach(d=>{ const g=mk('g',{}); const ring=mk('circle',{cx:d.x,cy:d.y,r:R*1.25,fill:'#fff',opacity:.85}); const c=mk('circle',{cx:d.x,cy:d.y,r:R,fill:CP_COL[d.ci][0],stroke:'#0003','stroke-width':3});
+      g.appendChild(ring); g.appendChild(c); gd.appendChild(g); d.g=g; d.c=c; d.ring=ring;
+      c.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:1400+Math.random()*600,iterations:Infinity}); c.style.transformOrigin=`${d.x}px ${d.y}px`; });
+  }
+  const near=(x,y,skip)=>{ let b=null,bd=R*1.8; dots.forEach(d=>{ if(d===skip) return; const k=Math.hypot(d.x-x,d.y-y); if(k<bd){ bd=k; b=d; } }); return b; };
+  const pt=e=>{ const r=svg.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; };
+  svg.addEventListener('pointerdown',e=>{
+    e.preventDefault(); if(locked||!ok()) return; const [x,y]=pt(e); const d=near(x,y); if(!d||d.done) return;
+    try{ svg.setPointerCapture(e.pointerId); }catch(_){}
+    const l=mk('line',{x1:d.x,y1:d.y,x2:x,y2:y,stroke:CP_COL[d.ci][0],'stroke-width':R*.55,'stroke-linecap':'round',opacity:.9}); svg._gl.appendChild(l); drag={d,l}; sfx.pop();
+  });
+  svg.addEventListener('pointermove',e=>{ if(!drag) return; e.preventDefault(); const [x,y]=pt(e); drag.l.setAttribute('x2',x); drag.l.setAttribute('y2',y); });
+  async function end(e){
+    if(!drag) return; const {d,l}=drag; drag=null; const [x,y]=pt(e); const o=near(x,y,d); const id=runId;
+    if(o&&!o.done&&o.ci===d.ci){
+      l.setAttribute('x2',o.x); l.setAttribute('y2',o.y); d.done=o.done=true; done++; sfx.chime(); sparkle(e.clientX,e.clientY,8); bounce(d.g); addHist({t:'q:conecta',ok:1,rounds:1});
+      [d,o].forEach(z=>{ z.ring.setAttribute('fill','#bbf7d0'); }); speak(`¡${cap(CP_COL[d.ci][1])}!`,E.happy);
+      if(done>=CP_COL.length){ locked=true; await sleep(900); if(!ok()||id!==runId) return; confetti(); sfx.win(); addStar(); await speak(praiseEnd(),E.happy); if(!ok()||id!==runId) return; await sleep(900); if(ok()&&id===runId){ build(); } }
+    } else {
+      l.remove(); if(o&&!o.done){ wrongFx({x:e.clientX,y:e.clientY},true); addHist({t:'q:conecta',ok:0,rounds:1}); }
+    }
+  }
+  svg.addEventListener('pointerup',e=>{ e.preventDefault(); end(e); }); svg.addEventListener('pointercancel',e=>{ if(drag){ drag.l.remove(); drag=null; } });
+  build(); speak('¡Vamos, Yadiel! Une los puntos del mismo color.');
+  const onR=()=>{ if(!done&&!drag) build(); else size(); }; addEventListener('resize',onR);
+  return { stop(){ runId++; removeEventListener('resize',onR); }, resize(){ onR(); } };
+}
+
 const NEWM=[
  ['sombras','Sombritas','🔦','#475569','#94a3b8',(s,t)=>Quiz(s,t,{id:'sombras',gen:GEN_SOMBRAS}),'¿De quién es la sombra?'],
  ['tamano','Grande y Chiquito','📏','#f97316','#fdba74',(s,t)=>Quiz(s,t,{id:'tamano',gen:GEN_TAMANO}),'Grande y Chiquito'],
@@ -2031,7 +2137,9 @@ const NEWM=[
  ['rompe','Rompecabezas','🧩','#6366f1','#a5b4fc',Rompe,'Rompecabezas'],
  ['rutina','Mi Día','⏰','#f59e0b','#fcd34d',Rutina,'Mi Día'],
  ['musica','Mi Música','🎹','#d946ef','#f0abfc',Musica,'Mi Música'],
- ['penales','Penales','⚽','#15803d','#4ade80',Penales,'Penales']
+ ['penales','Penales','⚽','#15803d','#4ade80',Penales,'Penales'],
+ ['memorama','Memorama','🃏','#7c3aed','#c4b5fd',Memorama,'Memorama'],
+ ['conecta','Conecta Puntos','🔴🔴','#0891b2','#67e8f9',Conecta,'Conecta Puntos']
 ];
 regP(NEWM.map(m=>m[7]));
 (function(){ const grid=$('.menu-grid'), pts=grid.querySelector('[data-mode="puntos"]'); let n=10;
