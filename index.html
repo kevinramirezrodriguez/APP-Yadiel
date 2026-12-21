@@ -264,6 +264,9 @@ body.flash-bad #game{animation:redflash .45s}
 .mmc.open .mmb,.mmc.done .mmb{transform:rotateY(180deg)}
 .mmc.open .mmf,.mmc.done .mmf{transform:rotateY(0)}
 .mmc.done .mmf{background:#dcfce7}
+.mmdif{width:min(86%,340px);margin:8px auto;padding:16px;border:0;border-radius:22px;background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff;font:800 28px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;box-shadow:0 4px 10px #0003}
+.mmdif span{font-size:52px;line-height:1.1}.mmdif small{font-size:16px;font-weight:600;opacity:.9}
+.mmchg{margin-left:8px;border:0;background:#ede9fe;border-radius:10px;font-size:18px;padding:2px 8px}
 </style>
 </head>
 <body>
@@ -1759,7 +1762,7 @@ const GEN_CUALNO=()=>{ const ca=shuffle(CATS), a=shuffle(ca[0]).slice(0,3), o=pi
   return {key:o,say:'¿Cuál no va con los demás?',layout:'grid2',opts:shuffle([...a.map(x=>opt(x,false)),opt(o,true,'¡Ese no va con los demás!')])}; };
 
 /* ---------- 8) Mi Cuerpito (muñeco original) ---------- */
-const PARTS=[['cabeza','la','cabeza'],['ojos','los','ojos'],['nariz','la','nariz'],['boca','la','boca'],['orejas','las','orejas'],['manos','las','manos'],['pies','los','pies'],['barriga','la','barriga']];
+const PARTS=[['cabeza','la','cabeza'],['ojos','los','ojos'],['nariz','la','nariz'],['boca','la','boca'],['orejas','las','orejas'],['manos','las','manos'],['pies','los','pies'],['barriga','la','panza']];
 regP(PARTS.map(p=>[`Toca ${p[1]} ${p[2]}.`,`¡Esa es ${p[1]} ${p[2]}!`]),'Ahí no. Busca otra vez.');
 function Cuerpo(stage,token){
   const root=el('div','mode col qz'); root.style.padding='4px 10px 8px';
@@ -2029,12 +2032,12 @@ function Penales(stage,token){
 }
 
 /* ---------- 14) Memorama de animales ---------- */
-const MM_PAIRS=[2,5,8,12,20];
-regP('¡Vamos, Yadiel! Encuentra las parejas.',NUMW.slice(1).map(n=>`Nivel ${n}.`),'¡Un par!');
+const MM_DIF={facil:['Fácil','🐣',4],medio:['Medio','🐯',12],dificil:['Difícil','🦁',99]};
+regP('¡Vamos, Yadiel! Encuentra las parejas.','¡Un par!');
 function Memorama(stage,token){
   const root=el('div','mode col'); root.style.cssText='padding:6px;width:100%;height:100%;display:flex;flex-direction:column'; root.innerHTML='<div class="mmhud"></div><div class="mmgrid"></div>';
   stage.appendChild(root); const hud=$('.mmhud',root), grid=$('.mmgrid',root);
-  let lvl=1, cards=[], open=[], lock=false, found=0, fails=0, total=0, first=true, runId=0, played=0;
+  let dif=null, cards=[], open=[], lock=false, found=0, fails=0, total=0, first=true, runId=0, played=0;
   const ok=()=>token===alive;
   function layout(){
     const r=grid.getBoundingClientRect(), n=cards.length||4; let best=0,bc=2;
@@ -2044,10 +2047,10 @@ function Memorama(stage,token){
   }
   function build(){
     const id=++runId; open=[]; lock=false; found=0; fails=0;
-    const n=Math.min(MM_PAIRS[lvl-1],ANIM_ES.length); total=n;
+    const n=Math.min(MM_DIF[dif][2],ANIM_ES.length); total=n;
     const pick_=shuffle(ANIM_ES.slice()).slice(0,n);
     cards=shuffle([...pick_,...pick_.map(a=>Object.assign({},a))]);
-    hud.innerHTML=`<b>Nivel ${lvl}</b> · 🃏 ${found}/${total}`; grid.innerHTML='';
+    hud.innerHTML=`<b>${MM_DIF[dif][1]} ${MM_DIF[dif][0]}</b> · 🃏 ${found}/${total} <button class="mmchg">↩️</button>`; grid.innerHTML='';
     cards.forEach((a,i)=>{ const c=el('button','mmc'); c.innerHTML=`<span class="mmf"><i>${a.e}</i></span><span class="mmb">❓</span>`; c.dataset.i=i; c.dataset.id=a.id; c.setAttribute('aria-label','carta');
       c.addEventListener('pointerdown',e=>{ e.preventDefault(); flip(c,a); }); grid.appendChild(c); });
     layout();
@@ -2059,12 +2062,12 @@ function Memorama(stage,token){
     lock=true; const [[c1,a1]]=open; open=[];
     if(a1.id===a.id){
       await sleep(250); if(!ok()||id!==runId) return;
-      c1.classList.add('done'); c.classList.add('done'); found++; hud.innerHTML=`<b>Nivel ${lvl}</b> · 🃏 ${found}/${total}`;
+      c1.classList.add('done'); c.classList.add('done'); found++; hud.innerHTML=`<b>${MM_DIF[dif][1]} ${MM_DIF[dif][0]}</b> · 🃏 ${found}/${total} <button class="mmchg">↩️</button>`;
       sparkle(innerWidth/2,innerHeight/2,12); sfx.chime(); animalSound(a.id);
       if(found>=total){
-        addHist({t:'q:memorama',ok:total,rounds:total+fails}); addStar(); confetti(); sfx.win(); await sleep(1500); if(!ok()||id!==runId) return;
+        addHist({t:'q:memorama',ok:total,rounds:total+fails,dif}); addStar(); confetti(); sfx.win(); await sleep(1500); if(!ok()||id!==runId) return;
         await speak(praiseEnd(),E.happy); if(!ok()||id!==runId) return;
-        lvl=Math.min(5,lvl+1); await sleep(400); if(!ok()||id!==runId) return; build(); speak(`Nivel ${NUMW[lvl]}.`); return;
+        await sleep(400); if(!ok()||id!==runId) return; build(); return;
       }
       lock=false;
     } else {
@@ -2072,13 +2075,19 @@ function Memorama(stage,token){
       c1.classList.remove('open'); c.classList.remove('open'); lock=false;
     }
   }
-  build(); speak('¡Vamos, Yadiel! Encuentra las parejas.');
-  const onR=()=>layout(); addEventListener('resize',onR);
-  return { stop(){ runId++; removeEventListener('resize',onR); }, resize(){ layout(); } };
+  function menu(){
+    runId++; dif=null; cards=[]; hud.innerHTML='<b>Elige la dificultad</b>'; grid.style.gridTemplateColumns='1fr'; grid.style.gridAutoRows='auto'; grid.style.setProperty('--fs','40px');
+    grid.innerHTML=Object.keys(MM_DIF).map(k=>`<button class="mmdif" data-k="${k}"><span>${MM_DIF[k][1]}</span> ${MM_DIF[k][0]}<small>${MM_DIF[k][2]>50?'todas las cartas':MM_DIF[k][2]+' pares'}</small></button>`).join('');
+  }
+  grid.addEventListener('click',e=>{ const b=e.target.closest('.mmdif'); if(b&&!dif){ sfx.pop(); dif=b.dataset.k; build(); speak('¡Vamos, Yadiel! Encuentra las parejas.'); } });
+  hud.addEventListener('click',e=>{ if(e.target.closest('.mmchg')){ sfx.pop(); menu(); } });
+  menu();
+  const onR=()=>{ if(dif) layout(); }; addEventListener('resize',onR);
+  return { stop(){ runId++; removeEventListener('resize',onR); }, resize(){ onR(); } };
 }
 
 /* ---------- 15) Conecta Puntos ---------- */
-const CP_COL=[['#ef4444','rojo'],['#3b82f6','azul'],['#22c55e','verde'],['#facc15','amarillo'],['#f97316','naranja'],['#a855f7','morado'],['#ec4899','rosa'],['#92400e','café']];
+const CP_COL=[['#ef4444','rojo'],['#3b82f6','azul'],['#22c55e','verde'],['#facc15','amarillo'],['#f97316','naranja'],['#a855f7','morado']];
 regP('¡Vamos, Yadiel! Une los puntos del mismo color.',CP_COL.map(c=>`¡${cap(c[1])}!`),'Ese no es. Busca el mismo color.');
 function Conecta(stage,token){
   const root=el('div','mode col'); root.style.padding='0'; root.innerHTML='<svg class="cpsvg" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></svg>';
@@ -2105,18 +2114,24 @@ function Conecta(stage,token){
   svg.addEventListener('pointerdown',e=>{
     e.preventDefault(); if(locked||!ok()) return; const [x,y]=pt(e); const d=near(x,y); if(!d||d.done) return;
     try{ svg.setPointerCapture(e.pointerId); }catch(_){}
-    const l=mk('line',{x1:d.x,y1:d.y,x2:x,y2:y,stroke:CP_COL[d.ci][0],'stroke-width':R*.55,'stroke-linecap':'round',opacity:.9}); svg._gl.appendChild(l); drag={d,l}; sfx.pop();
+    const l=mk('line',{x1:d.x,y1:d.y,x2:x,y2:y,stroke:CP_COL[d.ci][0],'stroke-width':R*.55,'stroke-linecap':'round',opacity:.9}); svg._gl.appendChild(l); drag={d,l,px:x,py:y}; sfx.pop();
   });
-  svg.addEventListener('pointermove',e=>{ if(!drag) return; e.preventDefault(); const [x,y]=pt(e); drag.l.setAttribute('x2',x); drag.l.setAttribute('y2',y); });
-  async function end(e){
-    if(!drag) return; const {d,l}=drag; drag=null; const [x,y]=pt(e); const o=near(x,y,d); const id=runId;
-    if(o&&!o.done&&o.ci===d.ci){
-      l.setAttribute('x2',o.x); l.setAttribute('y2',o.y); d.done=o.done=true; done++; sfx.chime(); sparkle(e.clientX,e.clientY,8); bounce(d.g); addHist({t:'q:conecta',ok:1,rounds:1});
-      [d,o].forEach(z=>{ z.ring.setAttribute('fill','#bbf7d0'); }); speak(`¡${cap(CP_COL[d.ci][1])}!`,E.happy);
-      if(done>=CP_COL.length){ locked=true; await sleep(900); if(!ok()||id!==runId) return; confetti(); sfx.win(); addStar(); await speak(praiseEnd(),E.happy); if(!ok()||id!==runId) return; await sleep(900); if(ok()&&id===runId){ build(); } }
-    } else {
-      l.remove(); if(o&&!o.done){ wrongFx({x:e.clientX,y:e.clientY},true); addHist({t:'q:conecta',ok:0,rounds:1}); }
-    }
+  const segD=(p,ax,ay,bx,by)=>{ const dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy; let t=L?((p.x-ax)*dx+(p.y-ay)*dy)/L:0; t=Math.max(0,Math.min(1,t)); return Math.hypot(p.x-(ax+t*dx),p.y-(ay+t*dy)); };
+  svg.addEventListener('pointermove',e=>{
+    if(!drag) return; e.preventDefault(); const [x,y]=pt(e); drag.l.setAttribute('x2',x); drag.l.setAttribute('y2',y);
+    /* basta con tocar el punto del mismo color (aunque la línea se pase) */
+    const o=dots.find(z=>!z.done&&z!==drag.d&&z.ci===drag.d.ci);
+    if(o&&segD(o,drag.px,drag.py,x,y)<=R*1.15){ const {d,l}=drag; drag=null; connect(e,d,o,l); return; }
+    drag.px=x; drag.py=y;
+  });
+  async function connect(e,d,o,l){
+    const id=runId; l.setAttribute('x2',o.x); l.setAttribute('y2',o.y); d.done=o.done=true; done++; sfx.chime(); sparkle(e.clientX,e.clientY,8); bounce(d.g); addHist({t:'q:conecta',ok:1,rounds:1});
+    [d,o].forEach(z=>{ z.ring.setAttribute('fill','#bbf7d0'); }); speak(`¡${cap(CP_COL[d.ci][1])}!`,E.happy);
+    if(done>=CP_COL.length){ locked=true; await sleep(900); if(!ok()||id!==runId) return; confetti(); sfx.win(); addStar(); await speak(praiseEnd(),E.happy); if(!ok()||id!==runId) return; await sleep(900); if(ok()&&id===runId){ build(); } }
+  }
+  function end(e){
+    if(!drag) return; const {d,l}=drag; drag=null; const [x,y]=pt(e); const o=near(x,y,d);
+    l.remove(); if(o&&!o.done&&o.ci!==d.ci){ wrongFx({x:e.clientX,y:e.clientY},true); addHist({t:'q:conecta',ok:0,rounds:1}); }
   }
   svg.addEventListener('pointerup',e=>{ e.preventDefault(); end(e); }); svg.addEventListener('pointercancel',e=>{ if(drag){ drag.l.remove(); drag=null; } });
   build(); speak('¡Vamos, Yadiel! Une los puntos del mismo color.');
