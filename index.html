@@ -267,6 +267,15 @@ body.flash-bad #game{animation:redflash .45s}
 .mmdif{width:min(86%,340px);margin:8px auto;padding:16px;border:0;border-radius:22px;background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff;font:800 28px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;box-shadow:0 4px 10px #0003}
 .mmdif span{font-size:52px;line-height:1.1}.mmdif small{font-size:16px;font-weight:600;opacity:.9}
 .mmchg{margin-left:8px;border:0;background:#ede9fe;border-radius:10px;font-size:18px;padding:2px 8px}
+.ttbar{text-align:center;font:800 18px system-ui,sans-serif;color:#991b1b;padding:2px 0;flex:0 0 auto}
+.ttgrid{flex:1;width:100%;display:grid;justify-content:center;align-content:center;min-height:0;touch-action:manipulation}
+.ttc{border:3px solid #cbd5e1;background:#fff;border-radius:14px;padding:0;display:flex;align-items:center;justify-content:center;font-size:var(--fs);-webkit-tap-highlight-color:transparent}
+.ttc.tgt{background:#fef9c3;border-color:#fde047;animation:ttp 1.4s ease-in-out infinite}
+.ttc.on{animation:none;background:#fee2e2;border-color:#fca5a5}
+.ttc b{color:#ef4444;font-weight:900;line-height:1;font-family:system-ui,sans-serif;animation:ttpop .3s}
+.ttc.shake{animation:ttsh .3s}
+.ttov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(60vw,40vh);background:#ffffffcc;pointer-events:none;animation:ttpop .4s}
+@keyframes ttp{50%{transform:scale(1.05)}}@keyframes ttpop{0%{transform:scale(.3)}70%{transform:scale(1.2)}100%{transform:scale(1)}}@keyframes ttsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 </style>
 </head>
 <body>
@@ -2139,6 +2148,45 @@ function Conecta(stage,token){
   return { stop(){ runId++; removeEventListener('resize',onR); }, resize(){ onR(); } };
 }
 
+/* ---------- 16) Tic Tac Toe de dibujar ---------- */
+const TT_FIG=[
+ {e:'❤️',a:'el',n:'corazón',g:['.X.X.','XXXXX','XXXXX','.XXX.','..X..']},
+ {e:'🏠',a:'la',n:'casa',g:['..X..','.XXX.','XXXXX','XXXXX','XX.XX']},
+ {e:'⭐',a:'la',n:'estrella',g:['..X..','XXXXX','.XXX.','.X.X.','X...X']},
+ {e:'🌳',a:'el',n:'árbol',g:['.XXX.','XXXXX','.XXX.','..X..','..X..']},
+ {e:'💎',a:'el',n:'diamante',g:['..X..','.XXX.','XXXXX','.XXX.','..X..']},
+ {e:'🚀',a:'el',n:'cohete',g:['..X..','.XXX.','.XXX.','XXXXX','X.X.X']}
+];
+regP('¡Vamos, Yadiel! Toca los cuadritos para dibujar.',TT_FIG.map(f=>`¡Dibujaste ${f.a} ${f.n}!`));
+function TicTac(stage,token){
+  const root=el('div','mode col'); root.style.cssText='padding:6px;width:100%;height:100%;display:flex;flex-direction:column';
+  root.innerHTML='<div class="ttbar"></div><div class="ttgrid"></div>'; stage.appendChild(root);
+  const bar=$('.ttbar',root), grid=$('.ttgrid',root); let order=shuffle(TT_FIG.slice()), idx=0, fig=null, left=0, wrong=0, cells=[], locked=false, runId=0; const ok=()=>token===alive;
+  function layout(){ if(!fig) return; const r=grid.getBoundingClientRect(), R=fig.g.length, C=fig.g[0].length, g=6;
+    const s=Math.floor(Math.max(40,Math.min((r.width-g*(C-1)-4)/C,(r.height-g*(R-1)-4)/R,130)));
+    grid.style.gridTemplateColumns=`repeat(${C},${s}px)`; grid.style.gridAutoRows=s+'px'; grid.style.gap=g+'px'; grid.style.setProperty('--fs',Math.floor(s*.78)+'px'); }
+  function build(){
+    const id=++runId; fig=order[idx%order.length]; idx++; if(idx%order.length===0) order=shuffle(TT_FIG.slice()); locked=false; wrong=0; left=0; cells=[]; grid.innerHTML='';
+    bar.textContent='❌ ¡Dibuja con las X!';
+    fig.g.forEach((row,y)=>[...row].forEach((ch,x)=>{ const c=el('button','ttc'+(ch==='X'?' tgt':'')); c.dataset.t=ch==='X'?'1':'0'; if(ch==='X') left++;
+      c.addEventListener('pointerdown',e=>{ e.preventDefault(); tap(c,id); }); grid.appendChild(c); cells.push(c); }));
+    layout();
+  }
+  async function tap(c,id){
+    if(locked||!ok()||id!==runId||c.classList.contains('on')) return;
+    if(c.dataset.t!=='1'){ wrong++; sfx.wrong(.5); c.classList.add('shake'); setTimeout(()=>c.classList.remove('shake'),350); return; }
+    c.classList.add('on'); c.innerHTML='<b>X</b>'; sfx.pop(); left--;
+    if(left>0) return;
+    locked=true; addHist({t:'q:tictac',ok:cells.filter(k=>k.dataset.t==='1').length,rounds:cells.filter(k=>k.dataset.t==='1').length+wrong}); addStar(); confetti(); sfx.win();
+    const ov=el('div','ttov'); ov.textContent=fig.e; root.appendChild(ov);
+    await speak(`¡Dibujaste ${fig.a} ${fig.n}!`,E.happy); if(!ok()||id!==runId) return;
+    await sleep(900); ov.remove(); if(!ok()||id!==runId) return; build();
+  }
+  build(); speak('¡Vamos, Yadiel! Toca los cuadritos para dibujar.');
+  const onR=()=>layout(); addEventListener('resize',onR);
+  return { stop(){ runId++; removeEventListener('resize',onR); }, resize(){ onR(); } };
+}
+
 const NEWM=[
  ['sombras','Sombritas','🔦','#475569','#94a3b8',(s,t)=>Quiz(s,t,{id:'sombras',gen:GEN_SOMBRAS}),'¿De quién es la sombra?'],
  ['tamano','Grande y Chiquito','📏','#f97316','#fdba74',(s,t)=>Quiz(s,t,{id:'tamano',gen:GEN_TAMANO}),'Grande y Chiquito'],
@@ -2154,7 +2202,8 @@ const NEWM=[
  ['musica','Mi Música','🎹','#d946ef','#f0abfc',Musica,'Mi Música'],
  ['penales','Penales','⚽','#15803d','#4ade80',Penales,'Penales'],
  ['memorama','Memorama','🃏','#7c3aed','#c4b5fd',Memorama,'Memorama'],
- ['conecta','Conecta Puntos','🔴🔴','#0891b2','#67e8f9',Conecta,'Conecta Puntos']
+ ['conecta','Conecta Puntos','🔴🔴','#0891b2','#67e8f9',Conecta,'Conecta Puntos'],
+ ['tictac','Tic Tac Toe','❌','#dc2626','#fca5a5',TicTac,'Tic Tac Toe']
 ];
 regP(NEWM.map(m=>m[7]));
 (function(){ const grid=$('.menu-grid'), pts=grid.querySelector('[data-mode="puntos"]'); let n=10;
